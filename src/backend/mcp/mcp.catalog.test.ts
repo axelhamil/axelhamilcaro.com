@@ -85,8 +85,8 @@ describe("mcp.catalog whoami", () => {
     );
   });
 
-  test("daily rate is 500 from RATES", () => {
-    assert.equal(RATES.dailyHtEur, 500);
+  test("daily rate is 700 from RATES", () => {
+    assert.equal(RATES.dailyHtEur, 700);
     assert.equal(getWhoami().dailyRateHtEur, RATES.dailyHtEur);
   });
 

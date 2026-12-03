@@ -2,7 +2,7 @@
 
 > Axel Hamilcaro est développeur fullstack et builder, basé à Tours. Il construit les API et les outils de fondation sur lesquels d'autres bâtissent leurs produits, plutôt que des SaaS qui consomment ces API. Son pari pour 2026 et 2027 : fournir l'outil et la donnée, pas l'application finale. Ses builds : clean-stack, un boilerplate SaaS open source, weathertop, une API de données qui renvoie ce que les assistants IA répondent réellement à des milliers de prompts, afterlive, qui transforme l'enregistrement d'un direct en clips courts montés et prêts à publier, et une série d'outils publiés sur GitHub.
 > Fondateur technique d'OpenUp depuis 2026, en projet parallèle.
-> Il prend encore quelques projets en freelance : 500 € HT par jour, TMA dès 350 € HT par mois.
+> Il prend encore quelques projets en freelance : 700 € HT par jour, TMA dès 350 € HT par mois.
 
 ## Produits et outils
 
@@ -77,7 +77,7 @@ Tools : list_projects (lecture seule, filtres category et status), audit_archite
 
 ## Blog
 
-- [Combien coûte une application web sur mesure en 2026](https://axelhamilcaro.com/blog/combien-coute-application-web-sur-mesure): 5 000 à 30 000 € HT chez un développeur freelance à 500 € par jour
+- [Combien coûte une application web sur mesure en 2026](https://axelhamilcaro.com/blog/combien-coute-application-web-sur-mesure): 5 000 à 30 000 € HT chez un développeur freelance
 - [Ce que 137 jours de Claude Code disent de mes limites](https://axelhamilcaro.com/blog/limites-usage-claude-code): la fenêtre de 5 heures démarre au premier message, l'API renvoie l'heure exacte du reset
 - [Combien coûte un MVP SaaS en 2026](https://axelhamilcaro.com/blog/combien-coute-mvp-saas): 15 000 à 35 000 € chez un freelance senior selon le périmètre
 - [Avoir un CTO sans le salaire, le modèle fractional](https://axelhamilcaro.com/blog/fractional-cto-lead-technique-temps-partiel): direction technique à temps partiel, 1 à 3 jours/semaine

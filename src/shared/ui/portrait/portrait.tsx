@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { IDENTITY_TITLE } from "@/app/_config/site.constants";
 
 interface PortraitProps {
   stampTop: string;
@@ -11,7 +12,7 @@ export function Portrait({ stampTop, stampBottom }: PortraitProps) {
       <div className="portrait relative w-60 h-60 sm:w-72 sm:h-72 lg:w-80 lg:h-80 xl:w-96 xl:h-96">
         <Image
           src="/axel-hamilcaro-developpeur-fullstack.jpeg"
-          alt="Axel Hamilcaro, développeur fullstack et builder"
+          alt={IDENTITY_TITLE}
           fill
           className="object-cover"
           preload

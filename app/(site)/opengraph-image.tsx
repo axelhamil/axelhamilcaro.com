@@ -1,10 +1,11 @@
+import { IDENTITY_TITLE } from "@/app/_config/site.constants";
 import {
   OG_CONTENT_TYPE,
   OG_SIZE,
   renderOgImage,
 } from "@/src/shared/seo/og-image-template";
 
-export const alt = "Axel Hamilcaro, développeur fullstack et builder";
+export const alt = IDENTITY_TITLE;
 export const contentType = OG_CONTENT_TYPE;
 export const size = OG_SIZE;
 

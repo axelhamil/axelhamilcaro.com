@@ -57,14 +57,14 @@ describe("estimateProject", () => {
   test("eur is days times RATES.dailyHtEur with no per-line margin", () => {
     const result = estimated({ lots: [core], openQuestions: 5 });
 
-    assert.equal(RATES.dailyHtEur, 500);
+    assert.equal(RATES.dailyHtEur, 700);
     assert.equal(result.rateHtEur, RATES.dailyHtEur);
-    assert.equal(result.lots[0]?.eur.probable, 1000);
+    assert.equal(result.lots[0]?.eur.probable, 1400);
     assert.deepEqual(result.total.days, { low: 3, probable: 6, high: 13 });
     assert.deepEqual(result.total.eur, {
-      low: 1500,
-      probable: 3000,
-      high: 6500,
+      low: 2100,
+      probable: 4200,
+      high: 9100,
     });
   });
 
@@ -160,10 +160,10 @@ describe("estimateProject", () => {
 
     assert.deepEqual(result.budget?.split, {
       lots: ["Core", "V2"],
-      probableEur: 5000,
+      probableEur: 7000,
     });
     assert.deepEqual(result.total, reference.total);
-    assert.equal(result.total.eur.probable, 9500);
+    assert.equal(result.total.eur.probable, 13300);
   });
 
   test("budget so low that the first lot plus foundation does not fit gives no split", () => {

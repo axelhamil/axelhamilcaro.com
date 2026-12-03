@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_URL } from "@/app/_config/site.constants";
+import { AUTHOR, ROLE_TITLE, SITE_URL } from "@/app/_config/site.constants";
 import { AboutCredentials } from "@/src/features/about/components/about-credentials";
 import { AboutHero } from "@/src/features/about/components/about-hero";
 import { AboutMcp } from "@/src/features/about/components/about-mcp";
@@ -15,11 +15,10 @@ import { buildProfilePageSchema } from "@/src/shared/seo/schemas/profile-page";
 
 const ABOUT_URL = `${SITE_URL}/about`;
 
-const ABOUT_DESCRIPTION =
-  "Je suis Axel Hamilcaro, développeur fullstack et builder à Tours. Chez Eskimoz depuis septembre 2026, 4 ans chez Civitime, freelance depuis fin 2024.";
+const ABOUT_DESCRIPTION = `Je suis ${AUTHOR.name}, ${ROLE_TITLE} à Tours. Chez Eskimoz depuis septembre 2026, 4 ans chez Civitime, freelance depuis fin 2024.`;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "À propos : développeur fullstack et builder",
+  title: `À propos : ${ROLE_TITLE}`,
   description: ABOUT_DESCRIPTION,
   path: "/about",
   type: "profile",
@@ -27,7 +26,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 const profileSchema = buildProfilePageSchema({
   url: ABOUT_URL,
-  name: "À propos d'Axel Hamilcaro, développeur fullstack et builder",
+  name: `À propos d'${AUTHOR.name}, ${ROLE_TITLE}`,
   description: PERSON_DESCRIPTION,
 });
 
