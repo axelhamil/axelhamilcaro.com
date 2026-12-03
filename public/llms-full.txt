@@ -2,7 +2,7 @@
 
 > Axel Hamilcaro est développeur fullstack et builder, basé à Tours. Il construit les API et les outils de fondation sur lesquels d'autres bâtissent leurs produits, plutôt que des SaaS qui consomment ces API. Son pari pour 2026 et 2027 : fournir l'outil et la donnée, pas l'application finale. Ses builds : clean-stack, un boilerplate SaaS open source, weathertop, une API de données qui renvoie ce que les assistants IA répondent réellement à des milliers de prompts, afterlive, qui transforme l'enregistrement d'un direct en clips courts montés et prêts à publier, et une série d'outils publiés sur GitHub.
 > Fondateur technique d'OpenUp depuis 2026, en projet parallèle.
-> Il prend encore quelques projets en freelance : entreprise individuelle (EI), 500 € HT par jour.
+> Il prend encore quelques projets en freelance : entreprise individuelle (EI), 700 € HT par jour.
 
 ## Identité
 
@@ -123,7 +123,7 @@ Tools : list_projects (lecture seule, filtres optionnels category et status, for
 
 ## Articles de blog
 
-- Combien coûte une application web sur mesure en 2026 (https://axelhamilcaro.com/blog/combien-coute-application-web-sur-mesure) : une application web sur mesure coûte de 5 000 à 30 000 € HT chez un développeur freelance à 500 € par jour, soit 10 à 60 jours de travail selon sa taille.
+- Combien coûte une application web sur mesure en 2026 (https://axelhamilcaro.com/blog/combien-coute-application-web-sur-mesure) : une application web sur mesure coûte de 5 000 à 30 000 € HT chez un développeur freelance, soit 10 à 60 jours de travail selon sa taille.
 - Ce que 137 jours de Claude Code disent de mes limites (https://axelhamilcaro.com/blog/limites-usage-claude-code) : la fenêtre de 5 heures de Claude Code démarre au premier message, pas à une heure fixe. L'API renvoie l'heure exacte du reset dans ses headers.
 - Combien coûte un MVP SaaS en 2026 (https://axelhamilcaro.com/blog/combien-coute-mvp-saas) : un MVP SaaS coûte de 15 000 à 35 000 euros chez un freelance senior selon le périmètre. Le vrai risque n'est pas le prix mais de payer des fonctions inutiles.
 - Avoir un CTO sans le salaire, le modèle fractional (https://axelhamilcaro.com/blog/fractional-cto-lead-technique-temps-partiel) : un fractional CTO est une direction technique à temps partiel, 1 à 3 jours par semaine, payé pour rendre votre équipe autonome puis s'effacer.

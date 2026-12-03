@@ -1,5 +1,10 @@
 import { RATES, SITE_URL } from "@/app/_config/site.constants";
 
+const EUR_FORMAT = new Intl.NumberFormat("fr-FR");
+
+const budgetHtEur = (days: number) =>
+  EUR_FORMAT.format(days * RATES.dailyHtEur).replace(/\s/g, " ");
+
 export type ServiceSlug =
   | "developpeur-nextjs-freelance"
   | "developpement-saas"
@@ -97,7 +102,7 @@ export const servicesData: Record<ServiceSlug, ServiceData> = {
         "Sans jargon",
         `${RATES.dailyHtEur} € HT par jour`,
         "Forfait possible",
-        "De 5 000 à 30 000 € HT",
+        `De ${budgetHtEur(10)} à ${budgetHtEur(60)} € HT`,
         "Petite app en 2 à 4 semaines",
         "Comptes",
         "Paiement en ligne",
@@ -154,7 +159,7 @@ export const servicesData: Record<ServiceSlug, ServiceData> = {
       },
       {
         question: "Combien coûte la création d'une application web ?",
-        answer: `Je facture ${RATES.dailyHtEur} € HT par jour, ou au forfait quand le périmètre est fixé. Une petite application ou un outil interne demande 10 à 20 jours, soit 5 000 à 10 000 € HT. Une application complète, avec comptes, paiement en ligne et espace d'administration, demande 20 à 40 jours, soit 10 000 à 20 000 € HT. Un produit avancé, avec plusieurs rôles ou une application mobile, se situe entre 20 000 et 30 000 € HT. Tu reçois un devis détaillé sous 24h après le premier échange.`,
+        answer: `Je facture ${RATES.dailyHtEur} € HT par jour, ou au forfait quand le périmètre est fixé. Une petite application ou un outil interne demande 10 à 20 jours, soit ${budgetHtEur(10)} à ${budgetHtEur(20)} € HT. Une application complète, avec comptes, paiement en ligne et espace d'administration, demande 20 à 40 jours, soit ${budgetHtEur(20)} à ${budgetHtEur(40)} € HT. Un produit avancé, avec plusieurs rôles ou une application mobile, demande 40 à 60 jours, soit ${budgetHtEur(40)} à ${budgetHtEur(60)} € HT. Tu reçois un devis détaillé sous 24h après le premier échange.`,
       },
       {
         question: "Combien de temps faut-il pour créer une application ?",

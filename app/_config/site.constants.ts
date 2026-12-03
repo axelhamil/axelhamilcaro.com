@@ -78,13 +78,15 @@ export const AVAILABILITY = {
 } as const;
 
 export const RATES = {
-  dailyHtEur: 500,
+  dailyHtEur: 700,
   tma: { proMonthlyEur: 350, premiumMonthlyEur: 800, overflowHourlyEur: 80 },
 } as const;
 
 export const JOB_TITLE = "Développeur fullstack et builder" as const;
 
-export const IDENTITY_TITLE = `${AUTHOR.name}, développeur fullstack et builder`;
+export const ROLE_TITLE = `${JOB_TITLE.charAt(0).toLowerCase()}${JOB_TITLE.slice(1)}`;
+
+export const IDENTITY_TITLE = `${AUTHOR.name}, ${ROLE_TITLE}`;
 
 export const THESIS = {
   firstPerson:
