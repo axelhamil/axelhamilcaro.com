@@ -78,7 +78,7 @@ export const AVAILABILITY = {
 } as const;
 
 export const RATES = {
-  dailyHtEur: 700,
+  dailyHtEur: 600,
   tma: { proMonthlyEur: 350, premiumMonthlyEur: 800, overflowHourlyEur: 80 },
 } as const;
 
