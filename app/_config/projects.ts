@@ -478,14 +478,17 @@ export const PROJECTS: readonly Project[] = [
     year: "2026",
     visibility: "public",
     tagline:
-      "khazad mesure le SQL d'un agent IA ou d'un développeur sur un vrai PostgreSQL local, et ne garde une correction que si elle lit moins de données pour les mêmes lignes.",
+      "khazad trouve pourquoi une requête PostgreSQL est lente, essaie la correction sur ta base locale et te dit si elle marche vraiment.",
     summary:
-      "Les index et les requêtes d'ORM se devinent trop souvent. khazad exécute la requête, construit l'index, compare les plans, puis annule tout. Il lit aussi le code Drizzle et Prisma, là où le problème est écrit.",
+      "Ton agent IA te propose un index ? khazad le crée, relance la requête et compare avant et après. Si le gain n'est pas réel, il le rejette. À la fin il annule tout : tes données ne bougent pas.",
     posterLines: ["Mesuré,", "pas deviné."],
     highlights: ["npm v0.2.1", "PostgreSQL 13 à 19", "Drizzle + Prisma"],
     stats: [
-      { value: "16 / 18", label: "défauts trouvés sur une vraie app" },
-      { value: "9 864 → 14", label: "buffers lus, après le bon index" },
+      { value: "16 / 18", label: "problèmes trouvés sur une vraie app" },
+      {
+        value: "9 864 → 14",
+        label: "blocs lus par une requête, avant et après",
+      },
       { value: "13 à 19", label: "versions de PostgreSQL" },
       { value: "v0.2.1", label: "sur npm" },
     ],
@@ -525,32 +528,32 @@ export const PROJECTS: readonly Project[] = [
       {
         title: "Le problème",
         paragraphs: [
-          "Un agent IA voit une requête lente, propose un index et annonce qu'elle est plus rapide. Une méthode de repository se lit bien et envoie une requête par utilisateur. Une migration passe la relecture et bloque les écritures au déploiement. Le plan d'exécution l'aurait dit, mais personne ne l'a lancé. Je voulais un outil qui le lance à chaque fois, avant que le code ne parte.",
+          "Quand une requête est lente, on devine. Un agent IA propose un index, affirme que c'est plus rapide, et personne ne vérifie. Parfois l'index ne sert à rien. Parfois le vrai problème est ailleurs, par exemple une boucle qui envoie une requête par utilisateur. On le découvre en production, quand la table a grossi.",
         ],
       },
       {
         title: "Ce que ça fait",
         paragraphs: [
-          "khazad mesure une requête, cherche l'index qui lui manque, le construit pour de vrai et rend un verdict : garder ou rejeter. Il repère les requêtes N+1 en exécutant le code Drizzle ou Prisma à deux tailles de données, et donne le fichier et la ligne. Il relit aussi les migrations, les clés étrangères sans index et les filtres de tenant oubliés. Il s'utilise en ligne de commande, en plugin pour Claude Code, Codex et OpenCode, en serveur MCP ou en GitHub Action.",
+          "Tu lui donnes une requête, ou ton code Drizzle ou Prisma. Il te dit ce qui la ralentit, à quel fichier et à quelle ligne, puis il teste la correction et répond : à garder, ou à rejeter. Il repère aussi les index manquants, les migrations qui bloqueraient les écritures et les requêtes qui oublient de filtrer par client. Il s'utilise dans le terminal, dans Claude Code, Codex ou OpenCode, en serveur MCP, ou sur chaque pull request avec GitHub Actions.",
         ],
       },
       {
         title: "Comment c'est construit",
         paragraphs: [
-          "Du TypeScript sur Bun, publié sur npm sous licence MIT. Chaque mesure tient dans une transaction annulée à la fin, et seules les bases locales sont acceptées : un hôte de production est refusé, sans option pour forcer. La décision se prend sur les buffers lus, plus stables que le temps d'un passage à l'autre. Un agent propose, un second essaie de casser la proposition, et seule une correction mesurée est retenue.",
+          "C'est un paquet npm open source, en TypeScript sur Bun. Il ne travaille que sur une base locale et refuse de se connecter à une base de production. Chaque essai se fait dans une transaction annulée à la fin. Pour juger, il compte les blocs de données que PostgreSQL doit lire : ce chiffre varie beaucoup moins que le temps d'exécution d'un essai à l'autre.",
         ],
       },
       {
         title: "Où ça en est",
         paragraphs: [
-          "La version 0.2.1 est sortie le 19 décembre 2026. Sur nextjs/saas-starter, une vraie application open source, khazad retrouve 16 des 18 défauts étiquetés à la main, avec 1 fausse alerte ; les 2 manqués sont documentés. Le projet est en 0.x : les commandes et le format JSON peuvent encore changer.",
+          "La version 0.2.1 est sortie le 19 décembre 2026. Je l'ai testé sur nextjs/saas-starter, une vraie application open source : il a trouvé 16 des 18 problèmes que j'avais relevés à la main, avec 1 fausse alerte. Le projet est jeune, ses commandes peuvent encore changer.",
         ],
       },
     ],
     dateModified: "2026-12-21",
-    seoTitle: "khazad : mesurer le SQL des agents IA",
+    seoTitle: "khazad : trouver les requêtes SQL lentes",
     metaDescription:
-      "khazad, mon outil open source qui mesure requêtes, index et code Drizzle ou Prisma sur un PostgreSQL local, et ne garde que les corrections prouvées.",
+      "khazad, mon outil open source qui trouve pourquoi une requête PostgreSQL est lente, teste la correction sur une base locale et dit si elle marche vraiment.",
     featured: false,
   },
   {
