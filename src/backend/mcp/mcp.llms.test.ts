@@ -44,6 +44,7 @@ describe("llms MCP discovery", () => {
 
 const FINAL_TOOLS = [
   "list_projects",
+  "get_project",
   "audit_architecture_brief",
   "estimate_project",
   "send_project_brief",

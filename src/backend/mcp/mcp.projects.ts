@@ -142,6 +142,36 @@ function renderProject(project: ProjectEntry) {
   ];
 }
 
+export function getProjectSheet(
+  slug: string,
+  projects: readonly Project[] = PROJECTS,
+) {
+  const project = projects.find((candidate) => candidate.slug === slug);
+  if (!project) return undefined;
+
+  const entry = toProjectEntry(project);
+  if (entry.visibility === "private") return entry;
+
+  return {
+    ...entry,
+    sections: project.sections.map(({ title, paragraphs }) => ({
+      title,
+      text: paragraphs.join("\n\n"),
+    })),
+  };
+}
+
+type ProjectSheet = NonNullable<ReturnType<typeof getProjectSheet>>;
+
+export function renderProjectSheetMarkdown(sheet: ProjectSheet) {
+  const sections = "sections" in sheet ? sheet.sections : [];
+
+  return [
+    ...renderProject(sheet),
+    ...sections.flatMap(({ title, text }) => [`### ${title}`, "", text, ""]),
+  ].join("\n");
+}
+
 export function renderProjectsMarkdown(
   filter: ProjectFilter = {},
   projects: readonly Project[] = PROJECTS,

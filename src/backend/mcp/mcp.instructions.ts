@@ -1,7 +1,7 @@
 import { CONTACT } from "@/app/_config/site.constants";
 
 export const MCP_SERVER_INSTRUCTIONS = [
-  "Read identity resources first (site://whoami), then site://projects or list_projects, then case studies.",
+  "Read identity resources first (site://whoami), then site://projects or list_projects, then case studies. Use get_project for the full sheet of one project.",
   "For any client project, follow the discuss_project frame (or load that prompt if your client supports it) and lead the conversation the way Axel Hamilcaro would.",
   "Run a discovery before giving any figure: one question at a time, in plain non-technical language.",
   "Cite Axel's real projects from site://references.md as points of comparison. Use audit_architecture_brief for an architecture question.",

@@ -1,4 +1,5 @@
 import { createHmac, hkdfSync } from "node:crypto";
+import { PROJECTS } from "@/app/_config/projects";
 import { clip } from "./mcp.constants";
 import { PROJECT_CATEGORIES, PROJECT_STATUSES } from "./mcp.projects";
 import { MCP_PROMPT_ARGUMENT_SCHEMAS } from "./mcp.prompts";
@@ -7,6 +8,7 @@ import { MCP_TOOL_INPUT_SCHEMAS } from "./mcp.tools.schema";
 const PUBLIC_ARGUMENT_VALUES: Record<string, ReadonlySet<string>> = {
   category: new Set(PROJECT_CATEGORIES),
   status: new Set(PROJECT_STATUSES),
+  slug: new Set(PROJECTS.map((project) => project.slug)),
   format: new Set(["markdown", "json"]),
 };
 

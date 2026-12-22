@@ -4,10 +4,12 @@ import { z } from "zod";
 import { PROJECTS, type Project } from "../../../app/_config/projects";
 import {
   AFTERLIVE_AMBITION,
+  getProjectSheet,
   getProjects,
   NO_PROJECT_MATCHING,
   NO_PROJECT_PUBLISHED,
   PRIVATE_PROJECT_FALLBACK,
+  renderProjectSheetMarkdown,
   renderProjectsMarkdown,
   WEATHERTOP_AMBITION,
 } from "./mcp.projects";
@@ -111,7 +113,14 @@ describe("projects resource", () => {
       ambition: PRIVATE_PROJECT_FALLBACK,
     });
 
-    const markdown = renderProjectsMarkdown({}, [secret]);
+    const sheet = getProjectSheet("secret", [secret]);
+    assert.deepEqual(sheet, entry);
+
+    assert.ok(sheet);
+    const markdown = [
+      renderProjectsMarkdown({}, [secret]),
+      renderProjectSheetMarkdown(sheet),
+    ].join("\n");
     for (const leak of [
       "mécanisme",
       "Mécanisme interne",

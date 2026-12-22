@@ -304,3 +304,34 @@ describe("2026 ping", () => {
     assert.doesNotMatch(JSON.stringify(payload), /Method not found/);
   });
 });
+
+describe("structured tool results", () => {
+  async function callTool(name: string, args: Record<string, unknown>) {
+    const response = await POST(
+      jsonRpcPost({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "tools/call",
+        params: { name, arguments: args },
+      }),
+    );
+    return response.text();
+  }
+
+  const lots = [{ name: "Core", features: [{ id: "auth", size: "simple" }] }];
+
+  for (const [name, args] of [
+    ["list_projects", {}],
+    ["get_project", { slug: "khazad" }],
+    ["get_project", { slug: "weathertop" }],
+    ["estimate_project", { lots, budgetEur: 1000 }],
+    ["estimate_project", { projectKind: "staffing" }],
+  ] as const) {
+    test(`${name} ${JSON.stringify(args)} matches its output schema`, async () => {
+      const body = await callTool(name, args);
+
+      assert.match(body, /"structuredContent":\{/);
+      assert.doesNotMatch(body, /"isError":true|"error":/);
+    });
+  }
+});
