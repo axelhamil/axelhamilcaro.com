@@ -8,17 +8,17 @@ import rehypeUnwrapImages from "rehype-unwrap-images";
 import remarkGfm from "remark-gfm";
 import { AUTHOR, SITE_URL } from "@/app/_config/site.constants";
 import { useMDXComponents } from "@/mdx-components";
+import {
+  extractHeadings,
+  getAllPosts,
+  getPostBySlug,
+} from "@/src/backend/blog/blog.service";
 import { ArticleNavigation } from "@/src/features/blog/components/article-navigation";
 import { BlogAuthorBio } from "@/src/features/blog/components/blog-author-bio";
 import { BlogByline } from "@/src/features/blog/components/blog-byline";
 import { BlogPostCta } from "@/src/features/blog/components/blog-post-cta";
 import { MobileTableOfContents } from "@/src/features/blog/components/mobile-table-of-contents";
 import { TableOfContents } from "@/src/features/blog/components/table-of-contents";
-import {
-  extractHeadings,
-  getAllPosts,
-  getPostBySlug,
-} from "@/src/features/blog/lib/blog";
 import { formatLongDate } from "@/src/lib/utils/date.utils";
 import { JsonLdScript } from "@/src/shared/seo/json-ld-script";
 import { buildBlogPostingSchema } from "@/src/shared/seo/schemas/blog-posting";

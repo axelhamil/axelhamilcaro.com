@@ -326,6 +326,8 @@ describe("structured tool results", () => {
     ["get_project", { slug: "weathertop" }],
     ["estimate_project", { lots, budgetEur: 1000 }],
     ["estimate_project", { projectKind: "staffing" }],
+    ["search_articles", { query: "maintenance" }],
+    ["get_article", { slug: "therac-25" }],
   ] as const) {
     test(`${name} ${JSON.stringify(args)} matches its output schema`, async () => {
       const body = await callTool(name, args);

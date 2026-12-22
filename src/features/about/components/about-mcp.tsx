@@ -38,8 +38,8 @@ export function AboutMcp() {
             </p>
             <p className="para ink-secondary">
               Il expose aussi mon identité, ma stack, mes études de cas et mes
-              services, et un audit d&apos;architecture déterministe. Pour
-              m&apos;écrire directement, {CONTACT.email}.
+              services, et mes articles. Pour m&apos;écrire directement,{" "}
+              {CONTACT.email}.
             </p>
             <p className="para ink-secondary">
               Manifeste machine,{" "}

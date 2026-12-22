@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import type { BlogPost } from "@/src/backend/blog/blog.service";
 import { BlogByline } from "@/src/features/blog/components/blog-byline";
-import type { BlogPost } from "@/src/features/blog/lib/blog";
 import { formatLongDate } from "@/src/lib/utils/date.utils";
 import {
   articleTransitionName,

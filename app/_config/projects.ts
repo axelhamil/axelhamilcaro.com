@@ -478,21 +478,23 @@ export const PROJECTS: readonly Project[] = [
     year: "2026",
     visibility: "public",
     tagline:
-      "khazad trouve pourquoi une requête PostgreSQL est lente, essaie la correction sur ta base locale et te dit si elle marche vraiment.",
+      "khazad met deux agents IA sur tes requêtes PostgreSQL lentes : l'un propose une correction, khazad la mesure pour de vrai, l'autre essaie de la casser.",
     summary:
-      "Ton agent IA te propose un index ? khazad le crée, relance la requête et compare avant et après. Si le gain n'est pas réel, il le rejette. À la fin il annule tout : tes données ne bougent pas.",
+      "Tu lances l'autopilote. Il prend tes requêtes les plus coûteuses, les traite une par une et te rend un rapport avec les corrections qui ont tenu. Rien n'est appliqué sans toi, et tes données ne bougent pas.",
     posterLines: ["Mesuré,", "pas deviné."],
-    highlights: ["npm v0.2.1", "PostgreSQL 13 à 19", "Drizzle + Prisma"],
+    highlights: ["Autopilote", "2 agents IA", "npm v0.2.1"],
     stats: [
       { value: "16 / 18", label: "problèmes trouvés sur une vraie app" },
       {
         value: "9 864 → 14",
         label: "blocs lus par une requête, avant et après",
       },
-      { value: "13 à 19", label: "versions de PostgreSQL" },
+      { value: "2 agents", label: "un qui propose, un qui contredit" },
       { value: "v0.2.1", label: "sur npm" },
     ],
     ribbon: [
+      "Autopilote",
+      "2 agents IA",
       "PostgreSQL",
       "EXPLAIN ANALYZE",
       "Index",
@@ -534,26 +536,26 @@ export const PROJECTS: readonly Project[] = [
       {
         title: "Ce que ça fait",
         paragraphs: [
-          "Tu lui donnes une requête, ou ton code Drizzle ou Prisma. Il te dit ce qui la ralentit, à quel fichier et à quelle ligne, puis il teste la correction et répond : à garder, ou à rejeter. Il repère aussi les index manquants, les migrations qui bloqueraient les écritures et les requêtes qui oublient de filtrer par client. Il s'utilise dans le terminal, dans Claude Code, Codex ou OpenCode, en serveur MCP, ou sur chaque pull request avec GitHub Actions.",
+          "L'autopilote fait la boucle complète. Il relève les requêtes les plus coûteuses de ta base et prépare un dossier sur chacune. Un premier agent propose un index ou une réécriture, khazad l'essaie et mesure le résultat. Un second agent, qui ne peut rien modifier, cherche ensuite un cas où la correction échoue. Tu reçois un rapport avec ce qui a tenu et ce qui a été rejeté. Tu peux aussi l'appeler toi-même sur une seule requête, sur ton code Drizzle ou Prisma, sur une migration ou sur une pull request.",
         ],
       },
       {
         title: "Comment c'est construit",
         paragraphs: [
-          "C'est un paquet npm open source, en TypeScript sur Bun. Il ne travaille que sur une base locale et refuse de se connecter à une base de production. Chaque essai se fait dans une transaction annulée à la fin. Pour juger, il compte les blocs de données que PostgreSQL doit lire : ce chiffre varie beaucoup moins que le temps d'exécution d'un essai à l'autre.",
+          "C'est un paquet npm open source, en TypeScript sur Bun. Il s'installe comme plugin dans Claude Code et OpenCode, s'ajoute à Codex, et marche avec les autres assistants par son serveur MCP. Il ne travaille que sur une base locale, dans une transaction annulée à la fin. L'agent peut proposer ce qu'il veut : c'est la mesure qui décide, en comptant les blocs de données que PostgreSQL doit lire.",
         ],
       },
       {
         title: "Où ça en est",
         paragraphs: [
-          "La version 0.2.1 est sortie le 19 décembre 2026. Je l'ai testé sur nextjs/saas-starter, une vraie application open source : il a trouvé 16 des 18 problèmes confirmés à la main, avec 1 fausse alerte. Le projet est jeune, ses commandes peuvent encore changer.",
+          "La version 0.2.1 est sortie le 19 décembre 2026. Je l'ai testé sur nextjs/saas-starter, une vraie application open source : il a trouvé 16 des 18 problèmes confirmés à la main, avec 1 fausse alerte. L'autopilote y a traité 5 requêtes et retenu 4 corrections, dont 3 étaient les bonnes. Le projet est jeune, ses commandes peuvent encore changer.",
         ],
       },
     ],
     dateModified: "2026-12-21",
-    seoTitle: "khazad : trouver les requêtes SQL lentes",
+    seoTitle: "khazad : des agents IA pour ton SQL lent",
     metaDescription:
-      "khazad, mon outil open source qui trouve pourquoi une requête PostgreSQL est lente, teste la correction sur une base locale et dit si elle marche vraiment.",
+      "khazad, mon outil open source où deux agents IA corrigent les requêtes PostgreSQL lentes : l'un propose, l'autre contredit, et seule la mesure décide.",
     featured: false,
   },
   {
@@ -841,12 +843,7 @@ export const PROJECTS: readonly Project[] = [
       "Bun",
     ],
     tech: ["TypeScript", "React", "WXT", "Manifest V3", "Ollama", "Bun"],
-    links: [
-      {
-        label: "Code sur GitHub",
-        href: "https://github.com/axelhamil/lambe/tree/develop",
-      },
-    ],
+    links: [github("lambe")],
     sections: [
       {
         title: "Le problème",
@@ -964,25 +961,25 @@ export const PROJECTS: readonly Project[] = [
     featured: false,
   },
   {
-    slug: "nixos-forge",
-    name: "nixos-forge",
+    slug: "feanor",
+    name: "Fëanor",
     category: "chantier",
     status: "En chantier",
     year: "2026",
     visibility: "public",
     tagline:
-      "nixos-forge est une base NixOS à forker pour fabriquer sa propre distribution : chaque machine tient dans un fichier, et la CI la construit et la démarre avant qu'elle n'arrive.",
+      "Fëanor est une base NixOS à forker pour fabriquer sa propre distribution : chaque machine tient dans un fichier, et la CI la construit et la démarre avant qu'elle n'arrive.",
     summary:
       "Pas une distribution, la forge où l'on fabrique la sienne, un peu comme kickstart.nvim pour tout un système. C'est aussi mon chantier d'apprentissage : la configuration est en Nix, le CLI en Rust, que j'apprends.",
     posterLines: ["Pas une distro.", "La forge."],
-    highlights: ["v0.2.5", "LUKS2 + btrfs", "Hyprland"],
+    highlights: ["v0.2.7", "LUKS2 + btrfs", "Hyprland"],
     ribbon: [
       "NixOS",
       "Flake",
       "Impermanence",
       "Secure boot",
       "Rust en apprentissage",
-      "v0.2.5",
+      "v0.2.7",
       "LUKS2 + btrfs",
       "Hyprland",
       "Nix",
@@ -1002,7 +999,7 @@ export const PROJECTS: readonly Project[] = [
       "QEMU",
       "GitHub Actions",
     ],
-    links: [github("nixos-forge")],
+    links: [github("feanor")],
     sections: [
       {
         title: "Le problème",
@@ -1019,20 +1016,20 @@ export const PROJECTS: readonly Project[] = [
       {
         title: "Comment c'est construit",
         paragraphs: [
-          "La configuration est en Nix avec flake-parts, selon une règle simple : un fichier, un module. Un assistant nix run .#init guide la première installation, et le flake.lock se met à jour chaque semaine. Le CLI forge, avec ses commandes doctor et update, est écrit en Rust. Rust est un langage que j'apprends : ce CLI est volontairement petit, c'est mon terrain d'entraînement.",
+          "La configuration est en Nix avec flake-parts, selon une règle simple : un fichier, un module. Un assistant nix run .#init guide la première installation, et le flake.lock se met à jour chaque semaine. L'outil forge, qui diagnostique et met à jour une machine, est écrit en Rust. C'est un langage que j'apprends, et ce projet est mon terrain d'entraînement.",
         ],
       },
       {
         title: "Où ça en est",
         paragraphs: [
-          "C'est un chantier assumé. Le projet est en 0.x et chaque version est une pré-release ; la dernière est la 0.2.5, du 28 octobre 2026. Les options, les noms et les commandes peuvent encore changer, et le README le dit en tête de page. La feuille de route du dépôt liste les lots livrés et ceux qui restent à faire.",
+          "C'est un chantier assumé, qui s'appelait nixos-forge jusqu'ici. Le projet est en 0.x et chaque version est une pré-release ; la dernière est la 0.2.7, du 21 décembre 2026. Les options, les noms et les commandes peuvent encore changer, et le README le dit en tête de page. La feuille de route du dépôt liste les lots livrés et ceux qui restent à faire.",
         ],
       },
     ],
-    dateModified: "2026-11-13",
-    seoTitle: "nixos-forge : la forge NixOS à forker",
+    dateModified: "2026-12-22",
+    seoTitle: "Fëanor : la forge NixOS à forker",
     metaDescription:
-      "nixos-forge, mon chantier NixOS : une machine par fichier, construite, démarrée en VM et installée sur disque chiffré par la CI. CLI en Rust, que j'apprends.",
+      "Fëanor, mon chantier NixOS : une machine par fichier, construite, démarrée en VM et installée sur disque chiffré par la CI. CLI en Rust, que j'apprends.",
     featured: false,
   },
 ];

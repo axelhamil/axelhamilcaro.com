@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getAllPosts, getPostBySlug } from "@/src/features/blog/lib/blog";
+import { getAllPosts, getPostBySlug } from "@/src/backend/blog/blog.service";
 import { formatLongDate } from "@/src/lib/utils/date.utils";
 import { renderOgImage } from "@/src/shared/seo/og-image-template";
 

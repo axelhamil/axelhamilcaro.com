@@ -45,7 +45,8 @@ describe("llms MCP discovery", () => {
 const FINAL_TOOLS = [
   "list_projects",
   "get_project",
-  "audit_architecture_brief",
+  "search_articles",
+  "get_article",
   "estimate_project",
   "send_project_brief",
 ] as const;
@@ -80,7 +81,7 @@ describe("llms files describe the estimation server", () => {
 
       assert.doesNotMatch(
         text,
-        /generate_custom_proposal|formalize_need|draft_outreach/,
+        /generate_custom_proposal|audit_architecture_brief|formalize_need|draft_outreach/,
       );
     });
 

@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { getAdjacentPosts } from "@/src/features/blog/lib/blog";
+import { getAdjacentPosts } from "@/src/backend/blog/blog.service";
 import TransitionLink from "@/src/shared/ui/navigation/transition-link";
 
 interface ArticleNavigationProps {

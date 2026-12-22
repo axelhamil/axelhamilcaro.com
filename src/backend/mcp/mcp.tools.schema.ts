@@ -6,12 +6,6 @@ import {
 } from "./mcp.estimation.schema";
 import { PROJECT_CATEGORIES, PROJECT_STATUSES } from "./mcp.projects";
 
-const briefInputSchema = z.object({
-  need: z.string().min(1).max(4000),
-  stack: z.string().max(2000).optional(),
-  constraints: z.string().max(2000).optional(),
-});
-
 const projectsInputSchema = z.object({
   category: z.enum(PROJECT_CATEGORIES).optional(),
   status: z.enum(PROJECT_STATUSES).optional(),
@@ -23,6 +17,35 @@ const projectInputSchema = z.object({
     .enum(PROJECTS.map((project) => project.slug))
     .describe("Project slug, as returned by list_projects"),
   format: z.enum(["markdown", "json"]).default("markdown"),
+});
+
+const articlesInputSchema = z.object({
+  query: z
+    .string()
+    .max(200)
+    .optional()
+    .describe("Words to look for, in French; every article when omitted"),
+  format: z.enum(["markdown", "json"]).default("markdown"),
+});
+
+const articleInputSchema = z.object({
+  slug: z
+    .string()
+    .max(120)
+    .describe("Article slug, as returned by search_articles"),
+  format: z.enum(["markdown", "json"]).default("markdown"),
+});
+
+const articleOutputSchema = z.object({
+  slug: z.string(),
+  title: z.string(),
+  url: z.url(),
+  excerpt: z.string(),
+  category: z.string(),
+  tags: z.array(z.string()),
+  date: z.string(),
+  dateModified: z.string(),
+  originalAuthor: z.string().optional(),
 });
 
 const projectOutputSchema = z.object({
@@ -117,6 +140,8 @@ const estimateOutputSchema = z.object({
 export const MCP_TOOL_OUTPUT_SCHEMAS = {
   list_projects: z.object({ projects: z.array(projectOutputSchema) }),
   get_project: projectSheetOutputSchema,
+  search_articles: z.object({ articles: z.array(articleOutputSchema) }),
+  get_article: articleOutputSchema.extend({ content: z.string() }),
   estimate_project: estimateOutputSchema,
 };
 
@@ -146,7 +171,8 @@ export type SendProjectBriefInput = z.infer<typeof sendProjectBriefSchema>;
 export const MCP_TOOL_INPUT_SCHEMAS = {
   list_projects: projectsInputSchema,
   get_project: projectInputSchema,
-  audit_architecture_brief: briefInputSchema,
+  search_articles: articlesInputSchema,
+  get_article: articleInputSchema,
   estimate_project: estimateToolInputSchema,
   send_project_brief: sendProjectBriefSchema,
 };

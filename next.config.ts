@@ -88,6 +88,9 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["framer-motion", "lucide-react"],
   },
+  outputFileTracingIncludes: {
+    "/mcp": ["./content/blog/**/*"],
+  },
   turbopack: {
     root: process.cwd(),
   },
@@ -110,6 +113,11 @@ const nextConfig: NextConfig = {
     {
       source: "/projects/:slug",
       destination: "/portfolio/:slug",
+      permanent: true,
+    },
+    {
+      source: "/portfolio/nixos-forge",
+      destination: "/portfolio/feanor",
       permanent: true,
     },
     {
