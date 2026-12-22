@@ -81,8 +81,7 @@ src/
 │   ├── home/                     # Home page sections
 │   │   └── components/           # hero/, parcours/, case-studies, now, approach, home-mcp, experience-timeline, what-i-do, client-reviews, home-faq (ordre de la home)
 │   ├── blog/                     # Blog list + article
-│   │   ├── components/           # article-card, table-of-contents (mobile + desktop), article-navigation, scroll-to-top
-│   │   └── lib/                  # blog.ts (getAllPosts, getPostBySlug, extractHeadings)
+│   │   └── components/           # article-card, table-of-contents (mobile + desktop), article-navigation, scroll-to-top
 │   ├── not-found/                # 404 page sections
 │   │   └── components/           # fragment-hunt, not-found-label
 │   ├── tree/                     # Tree public page
@@ -153,6 +152,7 @@ src/
 ├── backend/                      # Clean Architecture backend (controller → service → repository)
 │   ├── forms/, leads/, templates/, tree-links/, analytics/, auth/
 │   │   └── *.controller.ts, *.service.ts, *.repository.ts, *.schema.ts
+│   ├── blog/blog.service.ts      # Articles MDX : getAllPosts, getPostBySlug, extractHeadings (lu par le site et le MCP)
 │   └── email/                    # Email infrastructure
 │       ├── email.service.ts      # sendLeadEmail, sendAdminNotification
 │       ├── resend.ts             # SDK init + helpers legacy (resend instance + send helpers)

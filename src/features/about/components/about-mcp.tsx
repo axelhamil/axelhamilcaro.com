@@ -31,17 +31,15 @@ export function AboutMcp() {
             </p>
             <p className="para ink-secondary">
               Détail technique : les agents s&apos;y connectent en POST
-              Streamable HTTP. Cursor et Claude : handshake{" "}
-              <code>initialize</code> en protocolVersion 2025-03-26. Un header
-              MCP-Protocol-Version 2026-07-28 sur initialize est ignoré, le
-              serveur négocie 2025-03-26. Les clients 2026-07-28 utilisent{" "}
-              <code>server/discover</code>. Ce n&apos;est pas une page à ouvrir
-              dans le navigateur.
+              Streamable HTTP, en version 2026-07-28 du protocole avec{" "}
+              <code>server/discover</code>. Les clients plus anciens passent par{" "}
+              <code>initialize</code>, jusqu&apos;à la version 2025-11-25. Ce
+              n&apos;est pas une page à ouvrir dans le navigateur.
             </p>
             <p className="para ink-secondary">
               Il expose aussi mon identité, ma stack, mes études de cas et mes
-              services, et un audit d&apos;architecture déterministe. Pour
-              m&apos;écrire directement, {CONTACT.email}.
+              services, et mes articles. Pour m&apos;écrire directement,{" "}
+              {CONTACT.email}.
             </p>
             <p className="para ink-secondary">
               Manifeste machine,{" "}

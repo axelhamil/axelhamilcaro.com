@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Heading } from "@/src/features/blog/lib/blog";
+import type { Heading } from "@/src/backend/blog/blog.service";
 
 interface TableOfContentsProps {
   headings: Heading[];

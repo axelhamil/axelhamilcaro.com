@@ -65,10 +65,12 @@ const GITHUB_TOOLS = [
   "inwire",
   "galvorn",
   "aggregate-kit",
+  "khazad",
   "burnrate",
   "ccwatermelon",
   "claude-window",
   "cockpit",
+  "lambe",
 ] as const;
 
 const BUILDS = [

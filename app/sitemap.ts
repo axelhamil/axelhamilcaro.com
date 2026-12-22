@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getAllPosts } from "@/src/features/blog/lib/blog";
+import { getAllPosts } from "@/src/backend/blog/blog.service";
 import { PROJECTS } from "./_config/projects";
 import { PROFILE_IMAGE, SITE_URL } from "./_config/site.constants";
 

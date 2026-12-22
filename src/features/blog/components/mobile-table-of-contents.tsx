@@ -1,5 +1,5 @@
 import { ChevronDown } from "lucide-react";
-import type { Heading } from "@/src/features/blog/lib/blog";
+import type { Heading } from "@/src/backend/blog/blog.service";
 
 interface MobileTableOfContentsProps {
   headings: Heading[];

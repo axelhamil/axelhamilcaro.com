@@ -471,6 +471,94 @@ export const PROJECTS: readonly Project[] = [
     featured: false,
   },
   {
+    slug: "khazad",
+    name: "khazad",
+    category: "outil-agent",
+    status: "En cours",
+    year: "2026",
+    visibility: "public",
+    tagline:
+      "khazad est un moteur déterministe qui trouve pourquoi une requête PostgreSQL est lente, essaie la correction pour de vrai et tranche sur des mesures, jamais sur l'avis d'une IA.",
+    summary:
+      "Ton agent IA peut proposer ce qu'il veut : khazad exécute, compare avant et après, puis garde ou rejette selon des règles fixes. Tu l'utilises seul dans le terminal, ou tu le donnes à ton agent pour qu'il arrête de deviner.",
+    posterLines: ["Mesuré,", "pas deviné."],
+    highlights: ["Déterministe", "Mode agent", "npm v0.2.1"],
+    stats: [
+      { value: "16 / 18", label: "problèmes trouvés sur une vraie app" },
+      {
+        value: "9 864 → 14",
+        label: "blocs lus par une requête, avant et après",
+      },
+      { value: "13 à 19", label: "versions de PostgreSQL" },
+      { value: "v0.2.1", label: "sur npm" },
+    ],
+    ribbon: [
+      "Déterministe",
+      "Mode agent",
+      "PostgreSQL",
+      "EXPLAIN ANALYZE",
+      "Index",
+      "N+1",
+      "npm v0.2.1",
+      "Drizzle",
+      "Prisma",
+      "Serveur MCP",
+      "HypoPG",
+      "TypeScript",
+      "Bun",
+      "GitHub Actions",
+    ],
+    tech: [
+      "TypeScript",
+      "Bun",
+      "PostgreSQL",
+      "Drizzle",
+      "Prisma",
+      "HypoPG",
+      "MCP",
+      "GitHub Actions",
+    ],
+    links: [
+      github("khazad"),
+      npm("khazad"),
+      {
+        label: "Documentation",
+        href: "https://axelhamil.github.io/khazad/",
+      },
+    ],
+    sections: [
+      {
+        title: "Le problème",
+        paragraphs: [
+          "Quand une requête est lente, on devine. Un agent IA propose un index, affirme que c'est plus rapide, et personne ne vérifie. Parfois l'index ne sert à rien. Parfois le vrai problème est ailleurs, par exemple une boucle qui envoie une requête par utilisateur. On le découvre en production, quand la table a grossi.",
+        ],
+      },
+      {
+        title: "Ce que ça fait",
+        paragraphs: [
+          "Tu lui donnes une requête, ou ton code Drizzle ou Prisma. khazad l'exécute, dit ce qui la ralentit, essaie les index possibles et rend un verdict chiffré : à garder, ou à rejeter. Il repère aussi les boucles qui multiplient les requêtes, les index manquants et les migrations qui bloqueraient les écritures. Tout cela marche sans aucune IA. Le mode agent vient par-dessus : l'autopilote prend tes requêtes les plus coûteuses, un agent propose une correction, khazad la mesure, et un second agent cherche un cas où elle échoue. Une proposition que la mesure rejette ne passe pas.",
+        ],
+      },
+      {
+        title: "Comment c'est construit",
+        paragraphs: [
+          "C'est un paquet npm open source, en TypeScript sur Bun. Il compte les blocs de données que PostgreSQL doit lire, un chiffre bien plus stable que le temps d'exécution, et applique toujours les mêmes règles. Il ne travaille que sur une base locale, dans une transaction annulée à la fin : tes données ne bougent pas. Il s'installe comme plugin dans Claude Code et OpenCode, s'ajoute à Codex, et parle aux autres assistants par son serveur MCP.",
+        ],
+      },
+      {
+        title: "Où ça en est",
+        paragraphs: [
+          "La version 0.2.1 est sortie le 19 décembre 2026. Je l'ai testé sur nextjs/saas-starter, une vraie application open source : il a trouvé 16 des 18 problèmes confirmés à la main, avec 1 fausse alerte. L'autopilote y a traité 5 requêtes et retenu 4 corrections, dont 3 étaient les bonnes. Le projet est jeune, ses commandes peuvent encore changer.",
+        ],
+      },
+    ],
+    dateModified: "2026-12-21",
+    seoTitle: "khazad : ton SQL lent, mesuré et corrigé",
+    metaDescription:
+      "khazad, mon moteur open source déterministe pour les requêtes PostgreSQL lentes : il teste la correction pour de vrai et tranche sur la mesure, sans deviner.",
+    featured: false,
+  },
+  {
     slug: "burnrate",
     name: "burnrate",
     category: "outil-agent",
@@ -724,6 +812,81 @@ export const PROJECTS: readonly Project[] = [
     featured: false,
   },
   {
+    slug: "lambe",
+    name: "Lambë",
+    category: "extension",
+    status: "En cours",
+    year: "2026",
+    visibility: "public",
+    tagline:
+      "Lambë est une extension Chrome qui traduit les pages web et les sous-titres YouTube sur place, avec le modèle d'IA de ton choix, servi par ton propre ordinateur.",
+    summary:
+      "Je voulais lire le web dans ma langue sans envoyer mes pages à un service de traduction. Je donne à Lambë l'adresse de mon serveur local, quel qu'il soit, et il traduit la page sans toucher au code affiché. Le texte d'origine revient en un clic.",
+    posterLines: ["Le web traduit,", "chez toi."],
+    highlights: ["Ton serveur local", "YouTube", "0 traceur"],
+    stats: [
+      { value: "0", label: "traceur, compte ou abonnement" },
+      { value: "1 clic", label: "pour revenir au texte d'origine" },
+      { value: "Alt+L", label: "pour traduire la page" },
+    ],
+    ribbon: [
+      "Chrome",
+      "Traduction",
+      "Ton serveur local",
+      "YouTube",
+      "Ollama",
+      "LM Studio",
+      "llama.cpp",
+      "vLLM",
+      "0 traceur",
+      "Manifest V3",
+      "WXT",
+      "React",
+      "TypeScript",
+      "Bun",
+    ],
+    tech: [
+      "TypeScript",
+      "React",
+      "WXT",
+      "Manifest V3",
+      "API compatible OpenAI",
+      "Bun",
+    ],
+    links: [github("lambe")],
+    sections: [
+      {
+        title: "Le problème",
+        paragraphs: [
+          "Traduire une page, c'est en général envoyer son contenu à un service tiers. Sur une documentation technique, le résultat abîme en plus les blocs de code et traduit des termes que tout le métier garde en anglais, comme fork ou pull request. Les modèles qui tournent sur un ordinateur personnel savent maintenant traduire : il manquait l'extension qui les branche proprement sur la page.",
+        ],
+      },
+      {
+        title: "Ce que ça fait",
+        paragraphs: [
+          "Alt+L traduit la page là où elle est, en commençant par ce qui est à l'écran. Un clic ramène l'original, gardé en mémoire, sans nouvelle requête. Les blocs de code restent identiques. Sur YouTube, les sous-titres sont traduits quelques phrases à l'avance et affichés dans le lecteur. Chaque site peut se traduire tout seul ou être laissé tranquille, et les consignes données au modèle se modifient.",
+        ],
+      },
+      {
+        title: "Comment c'est construit",
+        paragraphs: [
+          "Une extension Manifest V3 en TypeScript, React et WXT, dans un monorepo pnpm, sous licence MIT. On lui donne une adresse et un modèle : Ollama, LM Studio, llama.cpp, vLLM ou tout autre serveur compatible avec l'API d'OpenAI, sur sa machine ou ailleurs. Le texte ne part que vers cette adresse. Rien ne part avant l'accord donné sur l'écran d'accueil, et l'accès à un site n'est demandé que lorsqu'une fonction en a besoin. Aucune mesure d'audience, aucun code distant.",
+        ],
+      },
+      {
+        title: "Où ça en est",
+        paragraphs: [
+          "Le projet est jeune et avance toutes les semaines. Il n'est pas encore sur le Chrome Web Store : l'extension s'installe depuis le code source, avec Chrome 130 ou plus récent. Le dépôt contient un guide en français pour installer un premier modèle d'IA sur son ordinateur, sans rien connaître au sujet. Les réglages peuvent encore changer.",
+        ],
+      },
+    ],
+    dateModified: "2026-12-22",
+    seoTitle: "Lambë : traduire le web en local",
+    metaDescription:
+      "Lambë, mon extension Chrome open source qui traduit les pages web et les sous-titres YouTube sur place, avec un modèle d'IA local et sans aucun traceur.",
+    featured: false,
+  },
+  {
     slug: "vinted-ai-assistant",
     name: "Vinted AI Assistant",
     category: "extension",
@@ -808,25 +971,25 @@ export const PROJECTS: readonly Project[] = [
     featured: false,
   },
   {
-    slug: "nixos-forge",
-    name: "nixos-forge",
+    slug: "feanor",
+    name: "Fëanor",
     category: "chantier",
     status: "En chantier",
     year: "2026",
     visibility: "public",
     tagline:
-      "nixos-forge est une base NixOS à forker pour fabriquer sa propre distribution : chaque machine tient dans un fichier, et la CI la construit et la démarre avant qu'elle n'arrive.",
+      "Fëanor est une base NixOS à forker pour fabriquer sa propre distribution : chaque machine tient dans un fichier, et la CI la construit et la démarre avant qu'elle n'arrive.",
     summary:
       "Pas une distribution, la forge où l'on fabrique la sienne, un peu comme kickstart.nvim pour tout un système. C'est aussi mon chantier d'apprentissage : la configuration est en Nix, le CLI en Rust, que j'apprends.",
     posterLines: ["Pas une distro.", "La forge."],
-    highlights: ["v0.2.5", "LUKS2 + btrfs", "Hyprland"],
+    highlights: ["v0.2.7", "LUKS2 + btrfs", "Hyprland"],
     ribbon: [
       "NixOS",
       "Flake",
       "Impermanence",
       "Secure boot",
       "Rust en apprentissage",
-      "v0.2.5",
+      "v0.2.7",
       "LUKS2 + btrfs",
       "Hyprland",
       "Nix",
@@ -846,7 +1009,7 @@ export const PROJECTS: readonly Project[] = [
       "QEMU",
       "GitHub Actions",
     ],
-    links: [github("nixos-forge")],
+    links: [github("feanor")],
     sections: [
       {
         title: "Le problème",
@@ -863,20 +1026,20 @@ export const PROJECTS: readonly Project[] = [
       {
         title: "Comment c'est construit",
         paragraphs: [
-          "La configuration est en Nix avec flake-parts, selon une règle simple : un fichier, un module. Un assistant nix run .#init guide la première installation, et le flake.lock se met à jour chaque semaine. Le CLI forge, avec ses commandes doctor et update, est écrit en Rust. Rust est un langage que j'apprends : ce CLI est volontairement petit, c'est mon terrain d'entraînement.",
+          "La configuration est en Nix avec flake-parts, selon une règle simple : un fichier, un module. Un assistant nix run .#init guide la première installation, et le flake.lock se met à jour chaque semaine. L'outil forge, qui diagnostique et met à jour une machine, est écrit en Rust. C'est un langage que j'apprends, et ce projet est mon terrain d'entraînement.",
         ],
       },
       {
         title: "Où ça en est",
         paragraphs: [
-          "C'est un chantier assumé. Le projet est en 0.x et chaque version est une pré-release ; la dernière est la 0.2.5, du 28 octobre 2026. Les options, les noms et les commandes peuvent encore changer, et le README le dit en tête de page. La feuille de route du dépôt liste les lots livrés et ceux qui restent à faire.",
+          "C'est un chantier assumé, qui s'appelait nixos-forge jusqu'ici. Le projet est en 0.x et chaque version est une pré-release ; la dernière est la 0.2.7, du 21 décembre 2026. Les options, les noms et les commandes peuvent encore changer, et le README le dit en tête de page. La feuille de route du dépôt liste les lots livrés et ceux qui restent à faire.",
         ],
       },
     ],
-    dateModified: "2026-11-13",
-    seoTitle: "nixos-forge : la forge NixOS à forker",
+    dateModified: "2026-12-22",
+    seoTitle: "Fëanor : la forge NixOS à forker",
     metaDescription:
-      "nixos-forge, mon chantier NixOS : une machine par fichier, construite, démarrée en VM et installée sur disque chiffré par la CI. CLI en Rust, que j'apprends.",
+      "Fëanor, mon chantier NixOS : une machine par fichier, construite, démarrée en VM et installée sur disque chiffré par la CI. CLI en Rust, que j'apprends.",
     featured: false,
   },
 ];

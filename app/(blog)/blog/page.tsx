@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AUTHOR, PERSON_ID, SITE_URL } from "@/app/_config/site.constants";
+import { getAllPosts } from "@/src/backend/blog/blog.service";
 import { ArticleCard } from "@/src/features/blog/components/article-card";
-import { getAllPosts } from "@/src/features/blog/lib/blog";
 import { WEBSITE_ID } from "@/src/shared/seo/json-ld";
 import { JsonLdScript } from "@/src/shared/seo/json-ld-script";
 import { buildPageMetadata } from "@/src/shared/seo/page-metadata";

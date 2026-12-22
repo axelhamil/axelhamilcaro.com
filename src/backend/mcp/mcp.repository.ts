@@ -26,7 +26,6 @@ import {
   UNKNOWN_ORIGIN,
 } from "./mcp.origin";
 
-const BRIEF_TTL_MS = 24 * 60 * 60 * 1000;
 const EVENT_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
 const PURGE_INTERVAL_MS = 60 * 60 * 1000;
 
@@ -62,13 +61,6 @@ async function purgeStale() {
     logMcpFailure("mcp.repository", "MCP retention purge failed", error);
   }
 }
-
-export type McpBriefPayload = {
-  need: string;
-  stack?: string;
-  constraints?: string;
-  analysis: unknown;
-};
 
 export type NewMcpEvent = {
   method: string;
@@ -181,22 +173,6 @@ const lastAt = sql<Date | null>`max(${mcpEvents.createdAt})`.mapWith(
 );
 
 export const mcpRepository = {
-  async createBrief(payload: McpBriefPayload) {
-    await purgeStale();
-
-    const expiresAt = new Date(Date.now() + BRIEF_TTL_MS);
-    const [row] = await db
-      .insert(mcpBriefs)
-      .values({ payload, expiresAt })
-      .returning();
-
-    return row;
-  },
-
-  async deleteExpiredBriefs() {
-    await db.delete(mcpBriefs).where(lte(mcpBriefs.expiresAt, new Date()));
-  },
-
   async insertEvent(event: NewMcpEvent) {
     await purgeStale();
 
