@@ -11,13 +11,7 @@ import {
 } from "@/components/ui/tooltip";
 
 type StatCardColor =
-  | "blue"
-  | "green"
-  | "purple"
-  | "amber"
-  | "red"
-  | "cyan"
-  | "pink";
+  "blue" | "green" | "purple" | "amber" | "red" | "cyan" | "pink";
 
 const colorMap: Record<StatCardColor, { text: string; bg: string }> = {
   blue: { text: "text-blue-500", bg: "bg-blue-500/10" },

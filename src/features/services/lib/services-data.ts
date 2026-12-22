@@ -12,10 +12,7 @@ export type ServiceSlug =
   | "creation-application-web";
 
 export type RelatedCaseSlug =
-  | "billetterie"
-  | "civitime"
-  | "openup"
-  | "scormpilot";
+  "billetterie" | "civitime" | "openup" | "scormpilot";
 
 export type ServiceData = {
   slug: ServiceSlug;

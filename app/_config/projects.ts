@@ -1,9 +1,5 @@
 export type ProjectCategory =
-  | "brique"
-  | "outil-agent"
-  | "extension"
-  | "produit"
-  | "chantier";
+  "brique" | "outil-agent" | "extension" | "produit" | "chantier";
 
 export type ProjectStatus = "En cours" | "Expédié" | "En chantier";
 

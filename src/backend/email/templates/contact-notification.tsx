@@ -12,7 +12,7 @@ import {
   Row,
   Section,
   Text,
-} from "@react-email/components";
+} from "react-email";
 import { EXTERNAL_LINKS, SITE_URL } from "@/app/_config/site.constants";
 
 interface ContactNotificationProps {

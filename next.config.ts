@@ -86,7 +86,6 @@ const nextConfig: NextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256],
   },
   experimental: {
-    viewTransition: true,
     optimizePackageImports: ["framer-motion", "lucide-react"],
   },
   turbopack: {

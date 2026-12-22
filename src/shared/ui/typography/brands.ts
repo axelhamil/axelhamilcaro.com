@@ -32,8 +32,7 @@ const BRANDS = [
 type Brand = (typeof BRANDS)[number];
 
 export type BrandSegment =
-  | { text: string; brand: Brand }
-  | { text: string; brand: null };
+  { text: string; brand: Brand } | { text: string; brand: null };
 
 const OWN_NAMES = ["Vinted AI Assistant"];
 
