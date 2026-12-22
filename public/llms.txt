@@ -17,7 +17,7 @@
 - [ccwatermelon](https://axelhamilcaro.com/portfolio/ccwatermelon) (https://github.com/axelhamil/ccwatermelon) : ligne de statut pour Claude Code, sans appel réseau.
 - [claude-window](https://axelhamilcaro.com/portfolio/claude-window) (https://github.com/axelhamil/claude-window) : cale la fenêtre de quota de 5 heures de Claude Code sur une heure fixe.
 - [cockpit](https://axelhamilcaro.com/portfolio/cockpit) (https://github.com/axelhamil/cockpit) : plugin Claude Code pour gérer les outils autour d'une app hébergée sur Railway.
-- [Lambë](https://axelhamilcaro.com/portfolio/lambe) (https://github.com/axelhamil/lambe) : extension Chrome qui traduit les pages web et les sous-titres YouTube sur place avec un modèle d'IA local.
+- [Lambë](https://axelhamilcaro.com/portfolio/lambe) (https://github.com/axelhamil/lambe) : extension Chrome qui traduit les pages web et les sous-titres YouTube sur place, avec le serveur d'IA de son choix : Ollama, LM Studio, llama.cpp, vLLM ou tout serveur compatible avec l'API d'OpenAI, en local ou non.
 - [Vinted AI Assistant](https://axelhamilcaro.com/portfolio/vinted-ai-assistant) (https://github.com/axelhamil/vinted-ai-assistant) : extension Chrome qui analyse une annonce Vinted avec l'IA (score d'opportunité de 1 à 10, prix du marché, messages de négociation), avec un backend local.
 - [Fëanor](https://axelhamilcaro.com/portfolio/feanor) (https://github.com/axelhamil/feanor) : base NixOS à forker pour fabriquer sa propre distribution, une machine par fichier, construite et démarrée par la CI avant d'arriver sur un disque. En chantier.
 - Liste complète et à jour (projets privés : domaine, statut et durée seulement) : resource MCP `site://projects.json` (ou `.md`) et outil `list_projects`.

@@ -819,11 +819,11 @@ export const PROJECTS: readonly Project[] = [
     year: "2026",
     visibility: "public",
     tagline:
-      "Lambë est une extension Chrome qui traduit les pages web et les sous-titres YouTube sur place, avec un modèle d'IA qui tourne sur ton ordinateur.",
+      "Lambë est une extension Chrome qui traduit les pages web et les sous-titres YouTube sur place, avec le modèle d'IA de ton choix, servi par ton propre ordinateur.",
     summary:
-      "Je voulais lire le web dans ma langue sans envoyer mes pages à un service de traduction. Lambë parle à Ollama en local par défaut, ne touche pas au code affiché et rend le texte d'origine en un clic.",
+      "Je voulais lire le web dans ma langue sans envoyer mes pages à un service de traduction. Je donne à Lambë l'adresse de mon serveur local, quel qu'il soit, et il traduit la page sans toucher au code affiché. Le texte d'origine revient en un clic.",
     posterLines: ["Le web traduit,", "chez toi."],
-    highlights: ["Ollama en local", "YouTube", "0 traceur"],
+    highlights: ["Ton serveur local", "YouTube", "0 traceur"],
     stats: [
       { value: "0", label: "traceur, compte ou abonnement" },
       { value: "1 clic", label: "pour revenir au texte d'origine" },
@@ -832,9 +832,12 @@ export const PROJECTS: readonly Project[] = [
     ribbon: [
       "Chrome",
       "Traduction",
-      "Ollama",
+      "Ton serveur local",
       "YouTube",
-      "Ollama en local",
+      "Ollama",
+      "LM Studio",
+      "llama.cpp",
+      "vLLM",
       "0 traceur",
       "Manifest V3",
       "WXT",
@@ -842,7 +845,14 @@ export const PROJECTS: readonly Project[] = [
       "TypeScript",
       "Bun",
     ],
-    tech: ["TypeScript", "React", "WXT", "Manifest V3", "Ollama", "Bun"],
+    tech: [
+      "TypeScript",
+      "React",
+      "WXT",
+      "Manifest V3",
+      "API compatible OpenAI",
+      "Bun",
+    ],
     links: [github("lambe")],
     sections: [
       {
@@ -860,7 +870,7 @@ export const PROJECTS: readonly Project[] = [
       {
         title: "Comment c'est construit",
         paragraphs: [
-          "Une extension Manifest V3 en TypeScript, React et WXT, dans un monorepo pnpm, sous licence MIT. Le texte ne part que vers le serveur choisi : Ollama en local par défaut, ou n'importe quel serveur compatible OpenAI. Rien ne part avant l'accord donné sur l'écran d'accueil, et l'accès à un site n'est demandé que lorsqu'une fonction en a besoin. Aucune mesure d'audience, aucun code distant.",
+          "Une extension Manifest V3 en TypeScript, React et WXT, dans un monorepo pnpm, sous licence MIT. On lui donne une adresse et un modèle : Ollama, LM Studio, llama.cpp, vLLM ou tout autre serveur compatible avec l'API d'OpenAI, sur sa machine ou ailleurs. Le texte ne part que vers cette adresse. Rien ne part avant l'accord donné sur l'écran d'accueil, et l'accès à un site n'est demandé que lorsqu'une fonction en a besoin. Aucune mesure d'audience, aucun code distant.",
         ],
       },
       {
