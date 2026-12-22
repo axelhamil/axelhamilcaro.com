@@ -471,6 +471,89 @@ export const PROJECTS: readonly Project[] = [
     featured: false,
   },
   {
+    slug: "khazad",
+    name: "khazad",
+    category: "outil-agent",
+    status: "En cours",
+    year: "2026",
+    visibility: "public",
+    tagline:
+      "khazad mesure le SQL d'un agent IA ou d'un développeur sur un vrai PostgreSQL local, et ne garde une correction que si elle lit moins de données pour les mêmes lignes.",
+    summary:
+      "Les index et les requêtes d'ORM se devinent trop souvent. khazad exécute la requête, construit l'index, compare les plans, puis annule tout. Il lit aussi le code Drizzle et Prisma, là où le problème est écrit.",
+    posterLines: ["Mesuré,", "pas deviné."],
+    highlights: ["npm v0.2.1", "PostgreSQL 13 à 19", "Drizzle + Prisma"],
+    stats: [
+      { value: "16 / 18", label: "défauts trouvés sur une vraie app" },
+      { value: "9 864 → 14", label: "buffers lus, après le bon index" },
+      { value: "13 à 19", label: "versions de PostgreSQL" },
+      { value: "v0.2.1", label: "sur npm" },
+    ],
+    ribbon: [
+      "PostgreSQL",
+      "EXPLAIN ANALYZE",
+      "Index",
+      "N+1",
+      "npm v0.2.1",
+      "Drizzle",
+      "Prisma",
+      "Serveur MCP",
+      "HypoPG",
+      "TypeScript",
+      "Bun",
+      "GitHub Actions",
+    ],
+    tech: [
+      "TypeScript",
+      "Bun",
+      "PostgreSQL",
+      "Drizzle",
+      "Prisma",
+      "HypoPG",
+      "MCP",
+      "GitHub Actions",
+    ],
+    links: [
+      github("khazad"),
+      npm("khazad"),
+      {
+        label: "Documentation",
+        href: "https://axelhamil.github.io/khazad/",
+      },
+    ],
+    sections: [
+      {
+        title: "Le problème",
+        paragraphs: [
+          "Un agent IA voit une requête lente, propose un index et annonce qu'elle est plus rapide. Une méthode de repository se lit bien et envoie une requête par utilisateur. Une migration passe la relecture et bloque les écritures au déploiement. Le plan d'exécution l'aurait dit, mais personne ne l'a lancé. Je voulais un outil qui le lance à chaque fois, avant que le code ne parte.",
+        ],
+      },
+      {
+        title: "Ce que ça fait",
+        paragraphs: [
+          "khazad mesure une requête, cherche l'index qui lui manque, le construit pour de vrai et rend un verdict : garder ou rejeter. Il repère les requêtes N+1 en exécutant le code Drizzle ou Prisma à deux tailles de données, et donne le fichier et la ligne. Il relit aussi les migrations, les clés étrangères sans index et les filtres de tenant oubliés. Il s'utilise en ligne de commande, en plugin pour Claude Code, Codex et OpenCode, en serveur MCP ou en GitHub Action.",
+        ],
+      },
+      {
+        title: "Comment c'est construit",
+        paragraphs: [
+          "Du TypeScript sur Bun, publié sur npm sous licence MIT. Chaque mesure tient dans une transaction annulée à la fin, et seules les bases locales sont acceptées : un hôte de production est refusé, sans option pour forcer. La décision se prend sur les buffers lus, plus stables que le temps d'un passage à l'autre. Un agent propose, un second essaie de casser la proposition, et seule une correction mesurée est retenue.",
+        ],
+      },
+      {
+        title: "Où ça en est",
+        paragraphs: [
+          "La version 0.2.1 est sortie le 19 décembre 2026. Sur nextjs/saas-starter, une vraie application open source, khazad retrouve 16 des 18 défauts étiquetés à la main, avec 1 fausse alerte ; les 2 manqués sont documentés. Le projet est en 0.x : les commandes et le format JSON peuvent encore changer.",
+        ],
+      },
+    ],
+    dateModified: "2026-12-21",
+    seoTitle: "khazad : mesurer le SQL des agents IA",
+    metaDescription:
+      "khazad, mon outil open source qui mesure requêtes, index et code Drizzle ou Prisma sur un PostgreSQL local, et ne garde que les corrections prouvées.",
+    featured: false,
+  },
+  {
     slug: "burnrate",
     name: "burnrate",
     category: "outil-agent",
@@ -721,6 +804,76 @@ export const PROJECTS: readonly Project[] = [
     seoTitle: "Cockpit : Railway piloté depuis Claude Code",
     metaDescription:
       "Cockpit, mon plugin Claude Code pour fondateurs sans équipe technique : Metabase, n8n et Uptime Kuma sur Railway, santé, coûts et sauvegardes, en conversation.",
+    featured: false,
+  },
+  {
+    slug: "lambe",
+    name: "Lambë",
+    category: "extension",
+    status: "En cours",
+    year: "2026",
+    visibility: "public",
+    tagline:
+      "Lambë est une extension Chrome qui traduit les pages web et les sous-titres YouTube sur place, avec un modèle d'IA qui tourne sur ton ordinateur.",
+    summary:
+      "Je voulais lire le web dans ma langue sans envoyer mes pages à un service de traduction. Lambë parle à Ollama en local par défaut, ne touche pas au code affiché et rend le texte d'origine en un clic.",
+    posterLines: ["Le web traduit,", "chez toi."],
+    highlights: ["Ollama en local", "YouTube", "0 traceur"],
+    stats: [
+      { value: "0", label: "traceur, compte ou abonnement" },
+      { value: "1 clic", label: "pour revenir au texte d'origine" },
+      { value: "Alt+L", label: "pour traduire la page" },
+    ],
+    ribbon: [
+      "Chrome",
+      "Traduction",
+      "Ollama",
+      "YouTube",
+      "Ollama en local",
+      "0 traceur",
+      "Manifest V3",
+      "WXT",
+      "React",
+      "TypeScript",
+      "Bun",
+    ],
+    tech: ["TypeScript", "React", "WXT", "Manifest V3", "Ollama", "Bun"],
+    links: [
+      {
+        label: "Code sur GitHub",
+        href: "https://github.com/axelhamil/lambe/tree/develop",
+      },
+    ],
+    sections: [
+      {
+        title: "Le problème",
+        paragraphs: [
+          "Traduire une page, c'est en général envoyer son contenu à un service tiers. Sur une documentation technique, le résultat abîme en plus les blocs de code et traduit des termes que tout le métier garde en anglais, comme fork ou pull request. Les modèles qui tournent sur un ordinateur personnel savent maintenant traduire : il manquait l'extension qui les branche proprement sur la page.",
+        ],
+      },
+      {
+        title: "Ce que ça fait",
+        paragraphs: [
+          "Alt+L traduit la page là où elle est, en commençant par ce qui est à l'écran. Un clic ramène l'original, gardé en mémoire, sans nouvelle requête. Les blocs de code restent identiques. Sur YouTube, les sous-titres sont traduits quelques phrases à l'avance et affichés dans le lecteur. Chaque site peut se traduire tout seul ou être laissé tranquille, et les consignes données au modèle se modifient.",
+        ],
+      },
+      {
+        title: "Comment c'est construit",
+        paragraphs: [
+          "Une extension Manifest V3 en TypeScript, React et WXT, dans un monorepo pnpm, sous licence MIT. Le texte ne part que vers le serveur choisi : Ollama en local par défaut, ou n'importe quel serveur compatible OpenAI. Rien ne part avant l'accord donné sur l'écran d'accueil, et l'accès à un site n'est demandé que lorsqu'une fonction en a besoin. Aucune mesure d'audience, aucun code distant.",
+        ],
+      },
+      {
+        title: "Où ça en est",
+        paragraphs: [
+          "Le projet est jeune et avance toutes les semaines. Il n'est pas encore sur le Chrome Web Store : l'extension s'installe depuis le code source, avec Chrome 130 ou plus récent. Le dépôt contient un guide en français pour installer un premier modèle d'IA sur son ordinateur, sans rien connaître au sujet. Les réglages peuvent encore changer.",
+        ],
+      },
+    ],
+    dateModified: "2026-12-22",
+    seoTitle: "Lambë : traduire le web en local",
+    metaDescription:
+      "Lambë, mon extension Chrome open source qui traduit les pages web et les sous-titres YouTube sur place, avec un modèle d'IA local et sans aucun traceur.",
     featured: false,
   },
   {

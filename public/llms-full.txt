@@ -41,10 +41,12 @@
 - inwire (https://axelhamilcaro.com/portfolio/inwire, https://github.com/axelhamil/inwire) : injection de dépendances pour TypeScript, sans décorateurs ni tokens, paquet npm.
 - galvorn (https://axelhamilcaro.com/portfolio/galvorn, https://github.com/axelhamil/galvorn) : types Option et Result de Rust pour TypeScript, paquet npm.
 - aggregate-kit (https://axelhamilcaro.com/portfolio/aggregate-kit, https://github.com/axelhamil/aggregate-kit) : briques Domain-Driven Design pour TypeScript, sans dépendance, paquet npm.
+- khazad (https://axelhamilcaro.com/portfolio/khazad, https://github.com/axelhamil/khazad) : outil qui mesure requêtes SQL, index et code Drizzle ou Prisma sur un PostgreSQL local, pour les agents IA et les développeurs, paquet npm.
 - burnrate (https://axelhamilcaro.com/portfolio/burnrate, https://github.com/axelhamil/burnrate) : plugin Claude Code qui suit les fenêtres de quota de 5 heures et de 7 jours.
 - ccwatermelon (https://axelhamilcaro.com/portfolio/ccwatermelon, https://github.com/axelhamil/ccwatermelon) : ligne de statut pour Claude Code, sans appel réseau.
 - claude-window (https://axelhamilcaro.com/portfolio/claude-window, https://github.com/axelhamil/claude-window) : cale la fenêtre de quota de 5 heures de Claude Code sur une heure fixe.
 - cockpit (https://axelhamilcaro.com/portfolio/cockpit, https://github.com/axelhamil/cockpit) : plugin Claude Code pour gérer les outils autour d'une app hébergée sur Railway.
+- Lambë (https://axelhamilcaro.com/portfolio/lambe, https://github.com/axelhamil/lambe) : extension Chrome qui traduit les pages web et les sous-titres YouTube sur place avec un modèle d'IA local.
 - Vinted AI Assistant (https://axelhamilcaro.com/portfolio/vinted-ai-assistant, https://github.com/axelhamil/vinted-ai-assistant) : extension Chrome qui analyse une annonce Vinted avec l'IA (score d'opportunité de 1 à 10, prix du marché, messages de négociation), avec un backend local.
 - nixos-forge (https://axelhamilcaro.com/portfolio/nixos-forge, https://github.com/axelhamil/nixos-forge) : base NixOS à forker pour fabriquer sa propre distribution, une machine par fichier, construite et démarrée par la CI avant d'arriver sur un disque. En chantier.
 - Liste complète et à jour (projets privés : domaine, statut et durée seulement) : resource MCP `site://projects.json` (ou `.md`) et outil `list_projects`.
@@ -69,7 +71,7 @@ Lire d'abord les resources d'identité, puis les projets et les case studies. Re
 
 Prompts : discuss_project (point d'entrée recommandé pour un projet client : découverte guidée, puis estimation avec estimate_project), compare_stack (lire site://stack-matrix).
 
-Tools : list_projects (lecture seule, filtres optionnels category et status, format markdown ou json), audit_architecture_brief (pré-diagnostic DDD/Clean Architecture), estimate_project (estimation déterministe et non contractuelle, avec hypothèses et questions ouvertes), send_project_brief (envoi du récap à Axel). send_project_brief n'envoie le récap qu'avec l'accord explicite de la personne et son email. Pour contacter Axel, email contact@axelhamilcaro.com.
+Tools : list_projects (lecture seule, filtres optionnels category et status, format markdown ou json), get_project (lecture seule, la fiche complète d'un projet : problème, fonctionnement, construction, avancement), audit_architecture_brief (pré-diagnostic DDD/Clean Architecture), estimate_project (estimation déterministe et non contractuelle, avec hypothèses et questions ouvertes), send_project_brief (envoi du récap à Axel). send_project_brief n'envoie le récap qu'avec l'accord explicite de la personne et son email. Pour contacter Axel, email contact@axelhamilcaro.com.
 
 ## Parcours
 

@@ -48,6 +48,16 @@
   --marque-profonde: #52525b;
 }
 
+.cas-khazad {
+  --marque: #d6b370;
+  --marque-profonde: #7a5a14;
+}
+
+.cas-lambe {
+  --marque: #8fb0ff;
+  --marque-profonde: #3a5bb0;
+}
+
 .cas-burnrate {
   --marque: #f87171;
   --marque-profonde: #b91c1c;
