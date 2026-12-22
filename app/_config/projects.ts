@@ -546,7 +546,7 @@ export const PROJECTS: readonly Project[] = [
       {
         title: "Où ça en est",
         paragraphs: [
-          "La version 0.2.1 est sortie le 19 décembre 2026. Je l'ai testé sur nextjs/saas-starter, une vraie application open source : il a trouvé 16 des 18 problèmes que j'avais relevés à la main, avec 1 fausse alerte. Le projet est jeune, ses commandes peuvent encore changer.",
+          "La version 0.2.1 est sortie le 19 décembre 2026. Je l'ai testé sur nextjs/saas-starter, une vraie application open source : il a trouvé 16 des 18 problèmes confirmés à la main, avec 1 fausse alerte. Le projet est jeune, ses commandes peuvent encore changer.",
         ],
       },
     ],
