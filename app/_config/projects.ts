@@ -489,7 +489,7 @@ export const PROJECTS: readonly Project[] = [
         value: "9 864 → 14",
         label: "blocs lus par une requête, avant et après",
       },
-      { value: "0", label: "verdict laissé à une IA" },
+      { value: "13 à 19", label: "versions de PostgreSQL" },
       { value: "v0.2.1", label: "sur npm" },
     ],
     ribbon: [
