@@ -104,33 +104,40 @@ const Navbar = () => {
       </nav>
 
       {mobileMenu.isOpen && (
-        <div
-          id="mobile-nav"
-          className="menu-mobile trame page-marges xl:hidden fixed inset-x-0 bottom-0 top-[var(--nav-h)] z-40 overflow-y-auto py-8 flex flex-col gap-10"
-        >
-          <div className="flex flex-col gap-4">
-            {NAV_LINKS.map((link) => (
-              <TransitionLink
-                key={link.href}
-                href={link.href}
-                onClick={() => handleNavClick(link.href)}
-                className={cn(
-                  "menu-mobile-link py-1",
-                  isActive(link.href) && "marqueur",
-                )}
-              >
-                {link.label}
-              </TransitionLink>
-            ))}
-          </div>
+        <>
+          <div
+            ref={mobileMenu.veilRef}
+            aria-hidden="true"
+            className="menu-voile xl:hidden fixed inset-x-0 bottom-0 top-[var(--nav-h)]"
+          />
+          <div
+            id="mobile-nav"
+            className="menu-mobile xl:hidden absolute top-full overflow-y-auto flex flex-col"
+          >
+            {NAV_LINKS.map((link) => {
+              const active = isActive(link.href);
 
-          <ContactModal>
-            <Button type="button" size="lg" className="self-start">
-              <Mail className="w-5 h-5" />
-              Me contacter
-            </Button>
-          </ContactModal>
-        </div>
+              return (
+                <TransitionLink
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => handleNavClick(link.href)}
+                  className="menu-mobile-link flex items-center justify-between gap-4"
+                  data-active={active}
+                >
+                  {link.label}
+                </TransitionLink>
+              );
+            })}
+
+            <ContactModal>
+              <Button type="button" className="mt-5 w-full">
+                <Mail className="w-4 h-4" />
+                Me contacter
+              </Button>
+            </ContactModal>
+          </div>
+        </>
       )}
 
       <div className="site-nav-progress absolute -bottom-0.5 left-0 w-full" />

@@ -59,25 +59,21 @@ const stats = [
     value: "57",
     label: "Apps ouvertes en natif",
     sublabel: "Spotify · Amazon · YouTube · Uber…",
-    tone: "",
   },
   {
     value: "10-15%",
     label: "Conversion payante",
     sublabel: "Sur plusieurs milliers d'utilisateurs",
-    tone: "etiquette-jaune",
   },
   {
     value: "11",
     label: "In-app browsers contournés",
     sublabel: "Instagram · TikTok · WeChat…",
-    tone: "etiquette-gris",
   },
   {
     value: "<50ms",
     label: "Edge Cloudflare",
     sublabel: "Partout dans le monde",
-    tone: "etiquette-jaune",
   },
 ] as const;
 
@@ -323,7 +319,7 @@ export function OpenupHero() {
             </SharedElement>
           </div>
 
-          <p className="cas-accroche heading-display">
+          <p className="cas-accroche titre-phrase">
             <span className="marqueur">Le lien qui ouvre la vraie app.</span>
           </p>
 
@@ -363,7 +359,7 @@ export function OpenupHero() {
         </div>
       </div>
 
-      <Ribbon items={heroRibbon} hachures />
+      <Ribbon items={heroRibbon} />
     </section>
   );
 }
@@ -437,10 +433,7 @@ export function OpenupFeatures() {
 
       <ul className="grille-cartes lg:grid-cols-3">
         {techHighlights.map((item) => (
-          <li
-            key={item.title}
-            className="etiquette etiquette-jaune etiquette-carte cas-carte"
-          >
+          <li key={item.title} className="etiquette etiquette-carte cas-carte">
             <span className="cas-pastille">
               <item.icon className="w-5 h-5" />
             </span>
@@ -475,7 +468,7 @@ export function OpenupArchitecture() {
           {archHighlights.map((item) => (
             <li
               key={item.title}
-              className="etiquette etiquette-gris etiquette-carte cas-carte"
+              className="etiquette etiquette-carte cas-carte"
             >
               <span className="cas-pastille">
                 <item.icon className="w-5 h-5" />
@@ -497,7 +490,7 @@ export function OpenupTechStack() {
     <CaseTechStack
       tech={techStack}
       aside={
-        <div className="etiquette etiquette-jaune etiquette-carte cas-carte mr-1.5">
+        <div className="etiquette etiquette-carte cas-carte">
           <p className="label-mono">Monorepo · 8 packages</p>
           <dl className="cas-monorepo">
             {monorepo.map((pkg) => (

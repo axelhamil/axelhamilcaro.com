@@ -59,10 +59,7 @@ const WhatIDo = () => {
             <h3 className="heading-display title-md">{WORK_COPY.takeTitle}</h3>
             <ul className="offres">
               {WORK_COPY.take.map((item) => (
-                <li
-                  key={item}
-                  className="fit-ligne offre-titre heading-display"
-                >
+                <li key={item} className="fit-ligne offre-titre titre-phrase">
                   {item}
                 </li>
               ))}
@@ -70,7 +67,6 @@ const WhatIDo = () => {
           </div>
 
           <div className="flex flex-col gap-6">
-            <div className="hachures" aria-hidden="true" />
             <h3 className="heading-display title-md">
               {WORK_COPY.refuseTitle}
             </h3>
@@ -78,7 +74,7 @@ const WhatIDo = () => {
               {WORK_COPY.refuse.map((item) => (
                 <li
                   key={item}
-                  className="fit-ligne fit-refus offre-titre heading-display"
+                  className="fit-ligne fit-refus offre-titre titre-phrase"
                 >
                   {item}
                 </li>

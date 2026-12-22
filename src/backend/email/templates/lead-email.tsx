@@ -9,7 +9,7 @@ import {
   Preview,
   Section,
   Text,
-} from "@react-email/components";
+} from "react-email";
 import { SITE_URL } from "@/app/_config/site.constants";
 
 interface LeadEmailProps {

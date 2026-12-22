@@ -12,10 +12,7 @@ export type ServiceSlug =
   | "creation-application-web";
 
 export type RelatedCaseSlug =
-  | "billetterie"
-  | "civitime"
-  | "openup"
-  | "scormpilot";
+  "billetterie" | "civitime" | "openup" | "scormpilot";
 
 export type ServiceData = {
   slug: ServiceSlug;
@@ -34,10 +31,7 @@ export type ServiceData = {
     title: string;
     subtitle: string;
   };
-  ribbons: {
-    hero: readonly string[];
-    cta: readonly string[];
-  };
+  ribbon: readonly string[];
   problem: {
     title: string;
     bullets: string[];
@@ -80,37 +74,21 @@ export const servicesData: Record<ServiceSlug, ServiceData> = {
       subtitle:
         "Tu as une idée mais pas d'équipe technique. Je construis ton application de bout en bout, du cadrage à la mise en ligne, avec un seul interlocuteur.",
     },
-    ribbons: {
-      hero: [
-        "Application de A à Z",
-        "Cadrage",
-        "Fonctionnalités priorisées",
-        "Devis sous 24h",
-        "Démo chaque semaine",
-        "Web",
-        "iOS",
-        "Android",
-        "Hébergement à ton nom",
-        "Mise en ligne",
-        "Publication sur les stores",
-        "4 à 8 semaines",
-        "Un seul interlocuteur",
-      ],
-      cta: [
-        "Premier échange gratuit",
-        "30 min",
-        "Sans jargon",
-        `${RATES.dailyHtEur} € HT par jour`,
-        "Forfait possible",
-        `De ${budgetHtEur(10)} à ${budgetHtEur(60)} € HT`,
-        "Petite app en 2 à 4 semaines",
-        "Comptes",
-        "Paiement en ligne",
-        "Espace d'administration",
-        `Maintenance dès ${RATES.tma.proMonthlyEur} € HT par mois`,
-        "Tu repars autonome",
-      ],
-    },
+    ribbon: [
+      "Application de A à Z",
+      "Cadrage",
+      "Fonctionnalités priorisées",
+      "Devis sous 24h",
+      "Démo chaque semaine",
+      "Web",
+      "iOS",
+      "Android",
+      "Hébergement à ton nom",
+      "Mise en ligne",
+      "Publication sur les stores",
+      "4 à 8 semaines",
+      "Un seul interlocuteur",
+    ],
     problem: {
       title: "Les cas où je prends ton projet",
       bullets: [
@@ -216,38 +194,22 @@ export const servicesData: Record<ServiceSlug, ServiceData> = {
       subtitle:
         "Ton produit web de A à Z : architecture, MVP, refonte, mise en production. Next.js, React/Node ou la stack adaptée à ton besoin, pas l'inverse.",
     },
-    ribbons: {
-      hero: [
-        "Next.js",
-        "React 19",
-        "TypeScript",
-        "React + Node",
-        "Hono",
-        "Vite",
-        "Capacitor",
-        "MVP",
-        "Refonte",
-        "Architecture",
-        "Lead tech temps partiel",
-        "Preview chaque semaine",
-        "Monitoring",
-        "Documentation",
-      ],
-      cta: [
-        `TJM ${RATES.dailyHtEur} € HT`,
-        "Forfait sur scope fermé",
-        "Démarrage sous 1 à 3 semaines",
-        "Cadrage gratuit de 30 min",
-        "Solo ou en équipe",
-        "Revues de code",
-        "Pair programming",
-        "iOS et Android",
-        "Fastlane",
-        "TestFlight",
-        "Play Store",
-        "Tu repars autonome",
-      ],
-    },
+    ribbon: [
+      "Next.js",
+      "React 19",
+      "TypeScript",
+      "React + Node",
+      "Hono",
+      "Vite",
+      "Capacitor",
+      "MVP",
+      "Refonte",
+      "Architecture",
+      "Lead tech temps partiel",
+      "Preview chaque semaine",
+      "Monitoring",
+      "Documentation",
+    ],
     problem: {
       title: "Ce que ton projet demande",
       bullets: [
@@ -346,39 +308,22 @@ export const servicesData: Record<ServiceSlug, ServiceData> = {
       subtitle:
         "Architecture multi-tenant, mise en production et monitoring compris. Un code clair, pensé pour grandir avec tes clients, sans complexité inutile.",
     },
-    ribbons: {
-      hero: [
-        "SaaS B2B",
-        "Multi-tenant",
-        "Row-level security",
-        "Schema-per-tenant",
-        "Bounded contexts",
-        "Clean Architecture",
-        "DDD",
-        "CI/CD dès le jour 1",
-        "Monitoring",
-        "Alerting",
-        "Tests BDD",
-        "Docker",
-        "GitHub Actions",
-        "Cloudflare R2",
-      ],
-      cta: [
-        "MVP en 4 à 12 semaines",
-        "Premier déploiement en semaine 2-3",
-        "ScormPilot",
-        "5 apps en solo",
-        "Civitime",
-        "4 ans de refonte continue",
-        "Audit produit",
-        "Refonte progressive",
-        "GCP",
-        "Vercel",
-        "Documentation",
-        "Onboarding tech",
-        "Devis sous 24h",
-      ],
-    },
+    ribbon: [
+      "SaaS B2B",
+      "Multi-tenant",
+      "Row-level security",
+      "Schema-per-tenant",
+      "Bounded contexts",
+      "Clean Architecture",
+      "DDD",
+      "CI/CD dès le jour 1",
+      "Monitoring",
+      "Alerting",
+      "Tests BDD",
+      "Docker",
+      "GitHub Actions",
+      "Cloudflare R2",
+    ],
     problem: {
       title: "Quand ton MVP ne tient plus",
       bullets: [
@@ -477,37 +422,21 @@ export const servicesData: Record<ServiceSlug, ServiceData> = {
       subtitle:
         "Tu as une équipe dev mais pas de senior pour structurer l'architecture et accompagner la montée en compétence ? Lead tech temps partiel, de 3 à 18 mois.",
     },
-    ribbons: {
-      hero: [
-        "Lead tech fractional",
-        "1 à 3 jours par semaine",
-        "De 3 à 18 mois",
-        "Audit en 1 à 2 semaines",
-        "Plan d'action 3 à 6 mois",
-        "Revues de code",
-        "Pair programming",
-        "Architecture",
-        "Mentorat",
-        "Recrutement technique",
-        "Préparation de levée",
-        "Transmission",
-        "Renouvelable au trimestre",
-      ],
-      cta: [
-        "4 ans chez Civitime",
-        "De dev à lead tech",
-        "3 mois minimum",
-        "Idéal de 6 à 18 mois",
-        "2 jours par semaine",
-        "Lead et dev hands-on",
-        "Diagnostic écrit",
-        "Roadmap technique",
-        "Formation de l'équipe",
-        "Sortie avec préavis",
-        "Startups et PME",
-        "Devis sous 24h",
-      ],
-    },
+    ribbon: [
+      "Lead tech fractional",
+      "1 à 3 jours par semaine",
+      "De 3 à 18 mois",
+      "Audit en 1 à 2 semaines",
+      "Plan d'action 3 à 6 mois",
+      "Revues de code",
+      "Pair programming",
+      "Architecture",
+      "Mentorat",
+      "Recrutement technique",
+      "Préparation de levée",
+      "Transmission",
+      "Renouvelable au trimestre",
+    ],
     problem: {
       title: "Quand ton équipe a besoin d'un senior",
       bullets: [

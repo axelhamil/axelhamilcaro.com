@@ -61,7 +61,7 @@ function cancelLeftoverTransitionEffects() {
 function createRibbon(next: Theme) {
   const ribbon = document.createElement("div");
 
-  ribbon.className = `ruban ruban-hachures ${RIBBON_CLASS}`;
+  ribbon.className = `ruban ${RIBBON_CLASS}`;
   ribbon.setAttribute("aria-hidden", "true");
   ribbon.textContent = ` ■ ${THEME_LABEL[next]}`.repeat(RIBBON_REPEAT);
 

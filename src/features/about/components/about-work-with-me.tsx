@@ -9,7 +9,6 @@ export function AboutWorkWithMe() {
       id="travailler-avec-moi"
       className="bloc-inverse pleine-largeur page-marges flex flex-col"
     >
-      <div className="hachures pleine-largeur" aria-hidden="true" />
       <div className="max-w-5xl w-full mx-auto py-12 sm:py-16 flex flex-col gap-6">
         <p className="surtitre">Travailler avec moi</p>
         <h2 className="heading-display title-xl">

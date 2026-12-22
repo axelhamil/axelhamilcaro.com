@@ -12,10 +12,7 @@ export function TmaProcess() {
       />
       <ol className="grille-cartes svc-grille-2">
         {TMA_PROCESS.map((step) => (
-          <li
-            key={step.step}
-            className="svc-etape etiquette etiquette-carte etiquette-gris"
-          >
+          <li key={step.step} className="svc-etape etiquette etiquette-carte">
             <span className="svc-etape-numero" aria-hidden="true">
               {step.step}
             </span>

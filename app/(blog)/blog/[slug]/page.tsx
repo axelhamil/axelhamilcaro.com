@@ -181,8 +181,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </div>
       </header>
 
-      <div className="hachures pleine-largeur" aria-hidden="true" />
-
       <div className="article-cadre article-grille py-10 sm:py-14">
         <aside className="hidden lg:block">
           <TableOfContents headings={headings} />

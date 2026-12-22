@@ -1,10 +1,5 @@
 export type TrafficCategory =
-  | "direct"
-  | "organic_search"
-  | "social"
-  | "email"
-  | "paid"
-  | "referral";
+  "direct" | "organic_search" | "social" | "email" | "paid" | "referral";
 
 interface TrafficSource {
   name: string;

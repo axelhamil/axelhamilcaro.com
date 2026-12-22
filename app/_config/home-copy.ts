@@ -61,19 +61,6 @@ export const WORK_COPY = {
   mcpLink: "estimer ton projet avec mon serveur MCP",
 } as const;
 
-export const HOME_RIBBONS = {
-  work: [
-    "Travailler avec moi",
-    "API",
-    "Données",
-    "Briques pour agents IA",
-    "Produits partis de zéro",
-    "Lead tech à temps partiel",
-    "Démo chaque semaine",
-    "Un seul interlocuteur",
-  ],
-} as const;
-
 export const PARCOURS_INTRO =
   "De développeur à lead technique chez Civitime, puis à mon compte. Aujourd'hui développeur chez Eskimoz et fondateur technique d'OpenUp.";
 
@@ -113,7 +100,6 @@ export const ALL_HOME_TEXTS: readonly string[] = [
   NOW_COPY,
   BUILDS_COPY,
   WORK_COPY,
-  HOME_RIBBONS,
   PARCOURS_INTRO,
   HOME_DESCRIPTION,
   HOME_FAQ_ANSWERS,

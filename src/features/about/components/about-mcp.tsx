@@ -16,7 +16,7 @@ export function AboutMcp() {
               Parle-moi de ton projet <br />{" "}
               <span className="marqueur">via ton assistant.</span>
             </h2>
-            <p className="etiquette etiquette-jaune label-mono self-start max-w-full">
+            <p className="etiquette label-mono self-start max-w-full">
               <span className="mcp-adresse">{MCP.url}</span>
             </p>
           </header>

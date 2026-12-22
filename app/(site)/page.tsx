@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { HOME_RIBBONS } from "@/app/_config/home-copy";
 import { siteConfig } from "@/app/_config/site";
 import { X_HANDLE } from "@/app/_config/site.constants";
 import Approach from "@/src/features/home/components/approach";
@@ -13,7 +12,6 @@ import { Now } from "@/src/features/home/components/now";
 import WhatIDo from "@/src/features/home/components/what-i-do";
 import { JsonLdScript } from "@/src/shared/seo/json-ld-script";
 import { buildProfessionalServiceSchema } from "@/src/shared/seo/schemas/professional-service";
-import { Ribbon } from "@/src/shared/ui/motifs/ribbon";
 
 const HOME_TITLE = "Axel Hamilcaro, développeur fullstack et builder";
 
@@ -46,7 +44,6 @@ export default function Home() {
       <Approach />
       <HomeMcp />
       <ExperienceTimeline />
-      <Ribbon items={HOME_RIBBONS.work} hachures className="pleine-largeur" />
       <WhatIDo />
       <ClientReviews />
       <HomeFaq />

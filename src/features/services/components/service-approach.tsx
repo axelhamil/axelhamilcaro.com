@@ -14,10 +14,7 @@ export function ServiceApproach({ data }: ServiceApproachProps) {
       </h2>
       <ol className="grille-cartes svc-grille-etapes">
         {data.steps.map((step, index) => (
-          <li
-            key={step.title}
-            className="svc-etape etiquette etiquette-carte etiquette-gris"
-          >
+          <li key={step.title} className="svc-etape etiquette etiquette-carte">
             <span className="svc-etape-numero" aria-hidden="true">
               {index + 1}
             </span>

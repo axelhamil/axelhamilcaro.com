@@ -3,26 +3,22 @@ const principes = [
     titre: "Comprendre le problème avant d'ouvrir l'éditeur.",
     texte:
       "Je pose les questions sur le métier avant d'écrire une ligne. Le code sert un objectif clair, sinon il ne sert à rien.",
-    ombre: "",
   },
   {
     titre: "Écrire le test avant le code.",
     texte:
       "Les règles métier sont testées d'abord. C'est ce qui me permet de changer vite sans casser ce qui marche déjà.",
-    ombre: "etiquette-gris",
   },
   {
     titre:
       "Garder une architecture qu'un autre dev, ou un agent, peut reprendre sans moi.",
     texte:
       "Clean Architecture et DDD quand le produit le mérite, simple quand il faut juste livrer. Pas de sur-ingénierie pour le plaisir.",
-    ombre: "etiquette-gris",
   },
   {
     titre: "Mettre en prod tôt, mesurer, corriger.",
     texte:
       "Je livre par petites étapes, je regarde ce qui se passe en vrai, je corrige. Pas de surprise sur les délais, pas de dette cachée.",
-    ombre: "etiquette-jaune",
   },
 ] as const;
 
@@ -38,11 +34,8 @@ export function AboutValues() {
         </header>
 
         <ul className="grille-cartes principes">
-          {principes.map(({ titre, texte, ombre }) => (
-            <li
-              key={titre}
-              className={`etiquette etiquette-carte ${ombre} gap-3`}
-            >
+          {principes.map(({ titre, texte }) => (
+            <li key={titre} className="etiquette etiquette-carte gap-3">
               <h3 className="heading-display title-sm">{titre}</h3>
               <p className="para ink-secondary">{texte}</p>
             </li>

@@ -65,7 +65,7 @@ export function TmaHero() {
         </div>
       </div>
 
-      <Ribbon items={HERO_RIBBON} hachures />
+      <Ribbon items={HERO_RIBBON} />
     </section>
   );
 }

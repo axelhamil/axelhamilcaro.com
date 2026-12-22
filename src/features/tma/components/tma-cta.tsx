@@ -1,32 +1,11 @@
-import { RATES } from "@/app/_config/site.constants";
-import { Ribbon } from "@/src/shared/ui/motifs/ribbon";
 import { Button } from "@/src/shared/ui/portfolio/button";
 import { AccentTitle } from "@/src/shared/ui/typography/accent-title";
-import { TMA_FORFAITS, TMA_LAST_UPDATED } from "../lib/tma-data";
+import { TMA_LAST_UPDATED } from "../lib/tma-data";
 import { TmaContactButton } from "./tma-contact-button";
-
-const CTA_RIBBON = [
-  ...TMA_FORFAITS.map(
-    (forfait) => `${forfait.name} ${forfait.price} € HT par mois`,
-  ),
-  "5 h incluses",
-  "10 h incluses",
-  `Hors forfait ${RATES.tma.overflowHourlyEur} € HT par heure`,
-  "Monitoring proactif",
-  "Sentry",
-  "UptimeRobot",
-  "Better Stack",
-  "Reporting mensuel",
-  "CHANGELOG annoté",
-  "Audit trimestriel",
-  "Status page publique",
-  "Paiement Stripe",
-];
 
 export function TmaCta() {
   return (
     <section className="svc-cta bloc-inverse pleine-largeur">
-      <Ribbon items={CTA_RIBBON} hachures />
       <div className="svc-cta-corps container flex flex-col items-start gap-8">
         <div className="flex w-full flex-wrap items-start justify-between gap-6">
           <p className="surtitre">{"// prêt_à_démarrer()"}</p>

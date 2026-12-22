@@ -95,7 +95,6 @@ const LinkCard = forwardRef<
   );
 
   if (props.asButton) {
-    // biome-ignore lint/correctness/noUnusedVariables: strip consumed props before rest spread
     const { icon, title, description, variant, className, asButton, ...rest } =
       props;
     return (
@@ -110,7 +109,6 @@ const LinkCard = forwardRef<
     );
   }
 
-  // biome-ignore lint/correctness/noUnusedVariables: strip consumed props before rest spread
   const { icon, title, description, variant, className, href, ...rest } = props;
   const isExternal = href.startsWith("http") || href.startsWith("mailto:");
 

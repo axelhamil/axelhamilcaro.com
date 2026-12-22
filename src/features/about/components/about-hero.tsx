@@ -22,16 +22,14 @@ const ABOUT_RIBBON = [
 
 export function AboutHero() {
   const faits = [
-    { valeur: "4 ans", label: "chez Civitime, de dev à lead tech", ombre: "" },
+    { valeur: "4 ans", label: "chez Civitime, de dev à lead tech" },
     {
       valeur: `${getFreelanceYears()} ans`,
       label: "à mon compte, 20+ projets livrés",
-      ombre: "etiquette-gris",
     },
     {
       valeur: `${PUBLIC_BUILDS_COUNT}`,
       label: "builds publics sur GitHub",
-      ombre: "etiquette-jaune",
     },
   ] as const;
 
@@ -66,10 +64,10 @@ export function AboutHero() {
           </div>
 
           <ul className="grid grid-cols-3 gap-3 sm:gap-5 max-w-xl pr-2">
-            {faits.map(({ valeur, label, ombre }) => (
+            {faits.map(({ valeur, label }) => (
               <li
                 key={label}
-                className={`etiquette aimant ${ombre} flex-col items-start gap-1 px-3 py-2 sm:px-4 sm:py-3`}
+                className="etiquette aimant flex-col items-start gap-1 px-2 py-2 sm:px-4 sm:py-3"
               >
                 <span className="fait-valeur">{valeur}</span>
                 <span className="label-mono fait-label">{label}</span>
@@ -81,7 +79,7 @@ export function AboutHero() {
         <Portrait stampTop="Builds" stampBottom="En chantier" />
       </div>
 
-      <Ribbon items={ABOUT_RIBBON} hachures />
+      <Ribbon items={ABOUT_RIBBON} />
     </section>
   );
 }

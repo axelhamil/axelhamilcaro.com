@@ -154,4 +154,4 @@ function getAdjacentPosts(currentSlug: string): {
 }
 
 export type { BlogPost, Heading };
-export { getAllPosts, getPostBySlug, extractHeadings, getAdjacentPosts };
+export { extractHeadings, getAdjacentPosts, getAllPosts, getPostBySlug };

@@ -26,7 +26,9 @@ export function ArticleNavigation({ currentSlug }: ArticleNavigationProps) {
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             Précédent
           </span>
-          <span className="navigation-articles-titre">{prev.title}</span>
+          <span className="navigation-articles-titre titre-phrase">
+            {prev.title}
+          </span>
         </TransitionLink>
       )}
       {next && (
@@ -41,7 +43,9 @@ export function ArticleNavigation({ currentSlug }: ArticleNavigationProps) {
             Suivant
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </span>
-          <span className="navigation-articles-titre">{next.title}</span>
+          <span className="navigation-articles-titre titre-phrase">
+            {next.title}
+          </span>
         </TransitionLink>
       )}
     </nav>

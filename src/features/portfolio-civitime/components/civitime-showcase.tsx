@@ -53,11 +53,11 @@ const heroRibbon = [
 ] as const;
 
 const stats = [
-  { value: "4", label: "Ans", sublabel: "2021-2024", tone: "" },
-  { value: "10+", label: "Serious Games", tone: "etiquette-jaune" },
-  { value: "200+", label: "Modules RSE", tone: "etiquette-gris" },
-  { value: "100+", label: "Entreprises clientes", tone: "etiquette-jaune" },
-  { value: "250k+", label: "Collaborateurs", tone: "" },
+  { value: "4", label: "Ans", sublabel: "2021-2024" },
+  { value: "10+", label: "Serious Games" },
+  { value: "200+", label: "Modules RSE" },
+  { value: "100+", label: "Entreprises clientes" },
+  { value: "250k+", label: "Collaborateurs" },
 ] as const;
 
 const secondaryStats = [
@@ -132,7 +132,6 @@ const roleEvolution = [
     description:
       "Serious games RSE (city builder, quiz, escape games), éditeur de scénarios, réécriture du legacy en Clean Architecture DDD. TDD/BDD, code reviews, pair programming.",
     icon: Code2,
-    tone: "",
   },
   {
     period: "2023-2024",
@@ -140,7 +139,6 @@ const roleEvolution = [
     description:
       "Référent technique post-départ du CTO. Produit SaaS SCORM de zéro, dashboards, backoffice Directus, outils marketing. SSO grands comptes, formation d'alternants.",
     icon: LayoutDashboard,
-    tone: "etiquette-jaune",
   },
 ] as const;
 
@@ -277,7 +275,7 @@ export function CivitimeHero() {
             </SharedElement>
           </div>
 
-          <p className="cas-accroche heading-display">
+          <p className="cas-accroche titre-phrase">
             <span className="marqueur">
               Serious Games & Plateforme SaaS pour l&apos;engagement RSE
             </span>
@@ -311,7 +309,7 @@ export function CivitimeHero() {
         </div>
       </div>
 
-      <Ribbon items={heroRibbon} hachures />
+      <Ribbon items={heroRibbon} />
     </section>
   );
 }
@@ -367,10 +365,7 @@ export function CivitimeRoleEvolution() {
 
       <ol className="grille-cartes md:grid-cols-2">
         {roleEvolution.map((role) => (
-          <li
-            key={role.period}
-            className={`etiquette etiquette-carte cas-carte ${role.tone}`}
-          >
+          <li key={role.period} className="etiquette etiquette-carte cas-carte">
             <span className="cas-pastille">
               <role.icon className="w-5 h-5" />
             </span>
@@ -418,10 +413,7 @@ export function CivitimeFeatures() {
 
       <ul className="grille-cartes md:grid-cols-2">
         {crossCutting.map((item) => (
-          <li
-            key={item.title}
-            className="etiquette etiquette-jaune etiquette-carte cas-carte"
-          >
+          <li key={item.title} className="etiquette etiquette-carte cas-carte">
             <span className="cas-pastille">
               <item.icon className="w-5 h-5" />
             </span>
@@ -454,7 +446,7 @@ export function CivitimeArchitecture() {
           {archHighlights.map((item) => (
             <li
               key={item.title}
-              className="etiquette etiquette-gris etiquette-carte cas-carte"
+              className="etiquette etiquette-carte cas-carte"
             >
               <span className="cas-pastille">
                 <item.icon className="w-5 h-5" />

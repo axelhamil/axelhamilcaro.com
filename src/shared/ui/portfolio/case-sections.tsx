@@ -8,13 +8,10 @@ import { BrandText } from "@/src/shared/ui/typography/brand-text";
 import { Heading2 } from "@/src/shared/ui/typography/heading2";
 import { Paragraph } from "@/src/shared/ui/typography/paragraph";
 
-export type CaseStatTone = "" | "etiquette-jaune" | "etiquette-gris";
-
 export interface CaseStat {
   value: string;
   label: string;
   sublabel?: string;
-  tone: CaseStatTone;
 }
 
 export interface CaseStatsProps {
@@ -39,7 +36,6 @@ export function CaseStats({
             className={[
               "etiquette etiquette-carte aimant cas-chiffre",
               lastItemSpan,
-              stat.tone,
             ]
               .filter(Boolean)
               .join(" ")}

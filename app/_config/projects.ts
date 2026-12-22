@@ -1,9 +1,5 @@
 export type ProjectCategory =
-  | "brique"
-  | "outil-agent"
-  | "extension"
-  | "produit"
-  | "chantier";
+  "brique" | "outil-agent" | "extension" | "produit" | "chantier";
 
 export type ProjectStatus = "En cours" | "Expédié" | "En chantier";
 
@@ -98,7 +94,7 @@ export const PROJECTS: readonly Project[] = [
     visibility: "private",
     tagline: `Weathertop est ${weathertop.pitch}. En chantier depuis ${weathertop.duration}, pas encore sortie.`,
     summary: `${weathertop.promise.firstPerson} Une équipe de recherche, par exemple, peut comparer à grande échelle et dans le temps ce que répondent les assistants IA à un même jeu de questions. Le dépôt est privé et le produit n'est pas sorti, donc je dis ce qu'il fait, pas comment il le fait.`,
-    posterLines: ["LA DONNÉE,", "PAS L'APPLICATION."],
+    posterLines: ["La donnée,", "pas l'application."],
     highlights: ["API de données", "Prompts en volume", "En chantier"],
     ribbon: [
       "Build principal",
@@ -155,7 +151,7 @@ export const PROJECTS: readonly Project[] = [
     tagline: `Afterlive ${afterlive.pitch}. Un gros build, bientôt en production.`,
     summary:
       "En gros, c'est une ferme à clips. Le dépôt est privé et le produit n'est pas encore ouvert au public : je dis ce qu'il fait, pas comment il le fait. Ici, je raconte surtout la démarche de build.",
-    posterLines: ["2 H DE DIRECT,", "15 CLIPS MONTÉS."],
+    posterLines: ["2 h de direct,", "15 clips montés."],
     highlights: ["2 h en 5 min", "15 clips et plus"],
     stats: [
       { value: "5 min", label: "pour 2 h de direct" },
@@ -222,7 +218,7 @@ export const PROJECTS: readonly Project[] = [
       "CleanStack est un boilerplate SaaS open source en TypeScript, avec l'authentification, le multi-tenant, les emails et le stockage déjà branchés, pour n'écrire que son métier.",
     summary:
       "Je le maintiens comme point de départ de mes propres produits. On clone, on écrit la logique métier, le reste est déjà là. Clean Architecture et DDD sont imposés par la structure du code, pas par une page de doc.",
-    posterLines: ["LE BOILERPLATE", "QUI DIT NON."],
+    posterLines: ["Le boilerplate", "qui dit non."],
     highlights: ["Open source", "v2.2.2", "Auth + multi-tenant"],
     stats: [
       { value: "17", label: "étoiles sur GitHub" },
@@ -308,7 +304,7 @@ export const PROJECTS: readonly Project[] = [
       "inwire est une bibliothèque d'injection de dépendances pour TypeScript, sans décorateurs ni tokens, pour les développeurs qui veulent un conteneur typé de bout en bout.",
     summary:
       "Les conteneurs existants demandent des décorateurs, des tokens et reflect-metadata. inwire tient en un builder fluide et un Proxy, avec l'inférence de types complète. Environ 5 Ko compressé, sans dépendance.",
-    posterLines: ["L'INJECTION", "SANS DÉCORATEURS."],
+    posterLines: ["L'injection", "sans décorateurs."],
     highlights: ["npm v4.0.1", "~5 Ko gzip", "0 dépendance"],
     stats: [
       { value: "5 Ko", label: "compressé, environ" },
@@ -372,7 +368,7 @@ export const PROJECTS: readonly Project[] = [
       "aggregate-kit est un paquet npm de briques Domain-Driven Design pour TypeScript, sans dépendance, pour les bases de code en Clean Architecture.",
     summary:
       "Je copiais les mêmes briques de domaine d'un projet à l'autre. Je les ai extraites dans un seul paquet ESM, testé, que n'importe quelle base Clean Architecture peut importer.",
-    posterLines: ["LE DOMAINE", "EN KIT."],
+    posterLines: ["Le domaine", "en kit."],
     highlights: ["npm v1.0.0", "0 dépendance", "ESM"],
     stats: [
       { value: "0", label: "dépendance" },
@@ -429,7 +425,7 @@ export const PROJECTS: readonly Project[] = [
       "galvorn apporte les types Option et Result de Rust à TypeScript, pour remplacer null, undefined et try/catch par des valeurs typées que le compilateur vérifie.",
     summary:
       "Une petite bibliothèque sans dépendance, inspirée de Rust. Elle rend explicites l'absence et l'erreur, et oblige à les traiter avec un match exhaustif.",
-    posterLines: ["OPTION ET RESULT", "EN TYPESCRIPT."],
+    posterLines: ["Option et Result", "en TypeScript."],
     highlights: ["npm v1.0.5", "112 tests", "0 dépendance"],
     stats: [
       { value: "112", label: "tests" },
@@ -485,7 +481,7 @@ export const PROJECTS: readonly Project[] = [
       "burnrate est un plugin Claude Code qui dit à un abonné s'il peut pousser maintenant ou s'il doit ralentir avant la fin de sa fenêtre de quota.",
     summary:
       "Je travaille avec Claude Code tous les jours, sous abonnement. burnrate suit les fenêtres de 5 heures et de 7 jours, projette où j'atterris à la remise à zéro et me donne un budget par jour et par heure.",
-    posterLines: ["POUSSER", "OU RALENTIR."],
+    posterLines: ["Pousser", "ou ralentir."],
     highlights: ["v0.5.2", "5 h + 7 jours", "Top 5 projets"],
     stats: [
       { value: "5 h", label: "fenêtre de quota courte" },
@@ -551,7 +547,7 @@ export const PROJECTS: readonly Project[] = [
       "ccwatermelon est une ligne de statut rapide et configurable pour Claude Code, qui montre projet, branche, modèle et remplissage du contexte sans aucun appel réseau.",
     summary:
       "Écorce verte tant qu'il reste de la place, chair rouge quand il n'y en a plus. Je l'ai écrite pour voir d'un coup d'œil où en est une session, sur 1 à 3 lignes, dans les 16 couleurs du terminal.",
-    posterLines: ["VERT DEHORS,", "ROUGE DEDANS."],
+    posterLines: ["Vert dehors,", "rouge dedans."],
     highlights: ["v0.4.0", "0 appel réseau", "36 à 100 colonnes"],
     stats: [
       { value: "0", label: "appel réseau" },
@@ -616,7 +612,7 @@ export const PROJECTS: readonly Project[] = [
       "claude-window cale la fenêtre de quota de 5 heures de Claude Code sur une heure fixe, pour les abonnés qui veulent des remises à zéro prévisibles.",
     summary:
       "La fenêtre de 5 heures démarre au premier message, donc elle se décale avec l'heure à laquelle je commence. claude-window l'ouvre à l'heure que je choisis, puis l'enchaîne, sans cron.",
-    posterLines: ["LA FENÊTRE", "À HEURE FIXE."],
+    posterLines: ["La fenêtre", "à heure fixe."],
     highlights: ["npm v0.6.1", "1 token", "Raspberry Pi"],
     stats: [
       { value: "5 h", label: "fenêtre calée sur une heure fixe" },
@@ -679,7 +675,7 @@ export const PROJECTS: readonly Project[] = [
       "Cockpit est un plugin Claude Code qui permet au propriétaire non développeur d'une app hébergée sur Railway de gérer les outils autour de son produit en parlant à Claude.",
     summary:
       "Il s'adresse à quelqu'un qui a une application en ligne mais pas d'équipe technique. Cockpit installe les outils autour du produit, surveille la santé et les coûts, et demande avant chaque étape risquée.",
-    posterLines: ["RAILWAY", "EN CONVERSATION."],
+    posterLines: ["Railway", "en conversation."],
     highlights: ["v2.1.1", "Metabase + n8n", "Uptime Kuma"],
     ribbon: [
       "Railway",
@@ -738,7 +734,7 @@ export const PROJECTS: readonly Project[] = [
       "Vinted AI Assistant est une extension Chrome qui analyse une annonce Vinted avec l'IA pendant qu'on la consulte, pour savoir si l'affaire est bonne avant d'acheter.",
     summary:
       "Sur une annonce, l'extension donne un score d'opportunité, estime le prix du marché et propose des messages de négociation. Elle tourne avec un backend local et une clé API Gemini gratuite.",
-    posterLines: ["LA BONNE AFFAIRE", "OU PAS."],
+    posterLines: ["La bonne affaire", "ou pas."],
     highlights: ["4 étoiles", "Score 1 à 10", "Backend local"],
     stats: [
       { value: "4", label: "étoiles sur GitHub" },
@@ -822,7 +818,7 @@ export const PROJECTS: readonly Project[] = [
       "nixos-forge est une base NixOS à forker pour fabriquer sa propre distribution : chaque machine tient dans un fichier, et la CI la construit et la démarre avant qu'elle n'arrive.",
     summary:
       "Pas une distribution, la forge où l'on fabrique la sienne, un peu comme kickstart.nvim pour tout un système. C'est aussi mon chantier d'apprentissage : la configuration est en Nix, le CLI en Rust, que j'apprends.",
-    posterLines: ["PAS UNE DISTRO.", "LA FORGE."],
+    posterLines: ["Pas une distro.", "La forge."],
     highlights: ["v0.2.5", "LUKS2 + btrfs", "Hyprland"],
     ribbon: [
       "NixOS",

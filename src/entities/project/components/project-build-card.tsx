@@ -27,8 +27,6 @@ export function ProjectBuildCard({
         <ProjectPoster
           name={project.name}
           lines={project.posterLines}
-          highlights={project.highlights}
-          ribbon={project.ribbon}
           status={project.status}
           year={project.year}
         />

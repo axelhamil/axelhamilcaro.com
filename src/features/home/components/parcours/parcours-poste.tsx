@@ -2,12 +2,6 @@ import Image from "next/image";
 import { Button } from "@/src/shared/ui/portfolio/button";
 import type { Mission, Poste } from "./parcours-data";
 
-const OMBRES_RESULTATS = [
-  "etiquette etiquette-sm",
-  "etiquette etiquette-sm etiquette-gris",
-  "etiquette etiquette-sm etiquette-jaune",
-] as const;
-
 export interface ParcoursPosteProps {
   poste: Poste;
   missions?: readonly Mission[];
@@ -30,7 +24,7 @@ export function ParcoursPoste({ poste, missions }: ParcoursPosteProps) {
       ) : null}
 
       {poste.etabli ? (
-        <div className="poste-affiche poste-etabli trame" aria-hidden="true">
+        <div className="poste-affiche poste-etabli" aria-hidden="true">
           <p className="surtitre">{poste.etabli.surtitre}</p>
           <p className="heading-display poste-etabli-titre">
             {poste.etabli.titre}
@@ -39,7 +33,7 @@ export function ParcoursPoste({ poste, missions }: ParcoursPosteProps) {
           </p>
           <ul className="poste-etabli-tags">
             {poste.etabli.tags.map((tag) => (
-              <li key={tag} className="etiquette etiquette-sm etiquette-jaune">
+              <li key={tag} className="etiquette etiquette-sm">
                 {tag}
               </li>
             ))}
@@ -102,11 +96,8 @@ export function ParcoursPoste({ poste, missions }: ParcoursPosteProps) {
 
         {poste.resultats.length > 0 ? (
           <ul className="poste-resultats" aria-label="Résultats">
-            {poste.resultats.map((resultat, index) => (
-              <li
-                key={resultat}
-                className={OMBRES_RESULTATS[index % OMBRES_RESULTATS.length]}
-              >
+            {poste.resultats.map((resultat) => (
+              <li key={resultat} className="etiquette etiquette-sm">
                 {resultat}
               </li>
             ))}

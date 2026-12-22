@@ -57,8 +57,6 @@ const averageRating = formatRating(
   MALT_APPRAISALS.map((appraisal) => appraisal.rating),
 );
 
-const SHADOWS = ["", "etiquette-gris", "etiquette-jaune"] as const;
-
 const formatMonth = (iso: string) =>
   new Date(iso).toLocaleDateString("fr-FR", {
     month: "2-digit",
@@ -178,18 +176,13 @@ export function ClientReviews() {
         </header>
 
         <ul className="grille-cartes avis-liste">
-          {clientFiles.map((file, index) => {
+          {clientFiles.map((file) => {
             const [first] = file.testimonials;
             const rating = describeRating(file);
 
             return (
               <li key={file.reviewer.id} className="reveal-up">
-                <figure
-                  className={cn(
-                    "avis-carte etiquette etiquette-carte",
-                    SHADOWS[index % SHADOWS.length],
-                  )}
-                >
+                <figure className="avis-carte etiquette etiquette-carte">
                   {file.testimonials.length > 1 ? (
                     <>
                       <p className="avis-tete label-mono flex flex-wrap justify-between gap-x-4 gap-y-1">

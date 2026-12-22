@@ -26,8 +26,7 @@ export type RateLimitConfig = {
 };
 
 export type RateLimitResult =
-  | { success: true; remaining: number }
-  | { success: false; retryAfter: number };
+  { success: true; remaining: number } | { success: false; retryAfter: number };
 
 export function rateLimit(
   identifier: string,

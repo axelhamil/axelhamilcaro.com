@@ -13,12 +13,12 @@ interface ServicePageShellProps {
 export function ServicePageShell({ data }: ServicePageShellProps) {
   return (
     <main>
-      <ServiceHero data={data.hero} ribbon={data.ribbons.hero} />
+      <ServiceHero data={data.hero} ribbon={data.ribbon} />
       <ServiceProblem data={data.problem} />
       <ServiceApproach data={data.approach} />
       <ServiceCases relatedCases={data.relatedCases} />
       <ServiceFaq items={data.faq} guide={data.guide} />
-      <ServiceCta data={data.hero} ribbon={data.ribbons.cta} />
+      <ServiceCta data={data.hero} />
     </main>
   );
 }

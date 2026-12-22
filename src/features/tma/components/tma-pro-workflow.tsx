@@ -14,7 +14,7 @@ export function TmaProWorkflow() {
         title="Comment ça se passe au quotidien."
         intro="Pas de portail, pas de boîte noire. Le suivi se fait là où tu communiques déjà, avec une transparence totale sur les heures consommées."
       />
-      <TmaLivrables items={TMA_PRO_WORKFLOW} icons={ICONS} ombre="gris" />
+      <TmaLivrables items={TMA_PRO_WORKFLOW} icons={ICONS} />
     </section>
   );
 }

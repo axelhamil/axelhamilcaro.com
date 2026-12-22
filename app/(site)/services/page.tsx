@@ -87,7 +87,7 @@ export default function ServicesIndexPage() {
             {`Je suis Axel Hamilcaro, développeur fullstack freelance à Tours, en remote partout en France. Je prends en charge une application web de A à Z, un SaaS ou un lead tech à temps partiel à ${RATES.dailyHtEur} € HT par jour, et la maintenance au forfait dès ${RATES.tma.proMonthlyEur} € HT par mois. Next.js est ma signature, mais je prends ton projet quelle que soit la stack : React/Node, Vite, mobile natif iOS/Android.`}
           </p>
         </div>
-        <Ribbon items={HUB_RIBBON} hachures />
+        <Ribbon items={HUB_RIBBON} />
       </section>
 
       <section className="svc-section container">

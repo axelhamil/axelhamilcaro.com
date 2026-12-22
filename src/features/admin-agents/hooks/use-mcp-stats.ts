@@ -10,11 +10,7 @@ export interface McpRankedRow {
 export type McpTraffic = "agents" | "sans-scanners" | "tout";
 
 export type McpOriginCategory =
-  | "agent"
-  | "scanner"
-  | "outil"
-  | "navigateur"
-  | "inconnu";
+  "agent" | "scanner" | "outil" | "navigateur" | "inconnu";
 
 export interface McpOriginRow {
   id: string;

@@ -35,7 +35,7 @@ export function ServiceHero({ data, ribbon }: ServiceHeroProps) {
         </div>
       </div>
 
-      <Ribbon items={ribbon} hachures />
+      <Ribbon items={ribbon} />
     </section>
   );
 }

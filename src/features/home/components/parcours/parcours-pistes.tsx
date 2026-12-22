@@ -2,7 +2,7 @@ import { ANNEES, PISTES } from "./parcours-data";
 
 export function ParcoursPistes() {
   return (
-    <fieldset className="pistes trame">
+    <fieldset className="pistes">
       <legend className="pistes-legende">
         Choisis une étape du parcours pour ouvrir sa fiche
       </legend>

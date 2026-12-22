@@ -9,13 +9,9 @@ export function BrandText({ text }: BrandTextProps) {
     <>
       {splitBrands(text).map((segment) =>
         segment.brand ? (
-          <mark
-            key={segment.brand.id}
-            role="presentation"
-            className={`marqueur marque marque-${segment.brand.id}`}
-          >
+          <span key={segment.brand.id} className="marque">
             {segment.text}
-          </mark>
+          </span>
         ) : (
           segment.text
         ),

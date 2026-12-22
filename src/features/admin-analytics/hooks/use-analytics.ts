@@ -2,12 +2,7 @@ import useSWR from "swr";
 import { fetcher } from "@/src/shared/api/swr-config";
 
 export type TrafficCategory =
-  | "direct"
-  | "organic_search"
-  | "social"
-  | "email"
-  | "paid"
-  | "referral";
+  "direct" | "organic_search" | "social" | "email" | "paid" | "referral";
 
 export interface TrafficSourceAggregated {
   name: string;

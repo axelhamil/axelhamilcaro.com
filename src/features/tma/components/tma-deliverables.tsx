@@ -22,11 +22,7 @@ export function TmaDeliverables() {
         title="Ce que tu obtiens en plus, en 10h / mois."
         intro="Quatre livrables récurrents qui n'existent pas en PRO. Setup, rédaction et maintenance compris dans le forfait : tu n'as pas à arbitrer entre « heures de support » et « heures de livrables »."
       />
-      <TmaLivrables
-        items={TMA_PREMIUM_DELIVERABLES}
-        icons={ICONS}
-        ombre="jaune"
-      />
+      <TmaLivrables items={TMA_PREMIUM_DELIVERABLES} icons={ICONS} />
     </section>
   );
 }
