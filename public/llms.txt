@@ -12,7 +12,7 @@
 - [inwire](https://axelhamilcaro.com/portfolio/inwire) (https://github.com/axelhamil/inwire) : injection de dépendances pour TypeScript, sans décorateurs ni tokens, paquet npm.
 - [galvorn](https://axelhamilcaro.com/portfolio/galvorn) (https://github.com/axelhamil/galvorn) : types Option et Result de Rust pour TypeScript, paquet npm.
 - [aggregate-kit](https://axelhamilcaro.com/portfolio/aggregate-kit) (https://github.com/axelhamil/aggregate-kit) : briques Domain-Driven Design pour TypeScript, sans dépendance, paquet npm.
-- [khazad](https://axelhamilcaro.com/portfolio/khazad) (https://github.com/axelhamil/khazad) : deux agents IA sur les requêtes PostgreSQL lentes, l'un propose une correction, khazad la mesure sur une base locale, l'autre essaie de la casser. Plugin Claude Code et OpenCode, serveur MCP, paquet npm.
+- [khazad](https://axelhamilcaro.com/portfolio/khazad) (https://github.com/axelhamil/khazad) : moteur déterministe qui trouve pourquoi une requête PostgreSQL est lente, essaie la correction sur une base locale et tranche sur la mesure. Un agent IA peut proposer, jamais décider. Plugin Claude Code et OpenCode, serveur MCP, paquet npm.
 - [burnrate](https://axelhamilcaro.com/portfolio/burnrate) (https://github.com/axelhamil/burnrate) : plugin Claude Code qui suit les fenêtres de quota de 5 heures et de 7 jours.
 - [ccwatermelon](https://axelhamilcaro.com/portfolio/ccwatermelon) (https://github.com/axelhamil/ccwatermelon) : ligne de statut pour Claude Code, sans appel réseau.
 - [claude-window](https://axelhamilcaro.com/portfolio/claude-window) (https://github.com/axelhamil/claude-window) : cale la fenêtre de quota de 5 heures de Claude Code sur une heure fixe.

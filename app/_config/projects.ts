@@ -478,23 +478,23 @@ export const PROJECTS: readonly Project[] = [
     year: "2026",
     visibility: "public",
     tagline:
-      "khazad met deux agents IA sur tes requêtes PostgreSQL lentes : l'un propose une correction, khazad la mesure pour de vrai, l'autre essaie de la casser.",
+      "khazad est un moteur déterministe qui trouve pourquoi une requête PostgreSQL est lente, essaie la correction pour de vrai et tranche sur des mesures, jamais sur l'avis d'une IA.",
     summary:
-      "Tu lances l'autopilote. Il prend tes requêtes les plus coûteuses, les traite une par une et te rend un rapport avec les corrections qui ont tenu. Rien n'est appliqué sans toi, et tes données ne bougent pas.",
+      "Ton agent IA peut proposer ce qu'il veut : khazad exécute, compare avant et après, puis garde ou rejette selon des règles fixes. Tu l'utilises seul dans le terminal, ou tu le donnes à ton agent pour qu'il arrête de deviner.",
     posterLines: ["Mesuré,", "pas deviné."],
-    highlights: ["Autopilote", "2 agents IA", "npm v0.2.1"],
+    highlights: ["Déterministe", "Mode agent", "npm v0.2.1"],
     stats: [
       { value: "16 / 18", label: "problèmes trouvés sur une vraie app" },
       {
         value: "9 864 → 14",
         label: "blocs lus par une requête, avant et après",
       },
-      { value: "2 agents", label: "un qui propose, un qui contredit" },
+      { value: "0", label: "verdict laissé à une IA" },
       { value: "v0.2.1", label: "sur npm" },
     ],
     ribbon: [
-      "Autopilote",
-      "2 agents IA",
+      "Déterministe",
+      "Mode agent",
       "PostgreSQL",
       "EXPLAIN ANALYZE",
       "Index",
@@ -536,13 +536,13 @@ export const PROJECTS: readonly Project[] = [
       {
         title: "Ce que ça fait",
         paragraphs: [
-          "L'autopilote fait la boucle complète. Il relève les requêtes les plus coûteuses de ta base et prépare un dossier sur chacune. Un premier agent propose un index ou une réécriture, khazad l'essaie et mesure le résultat. Un second agent, qui ne peut rien modifier, cherche ensuite un cas où la correction échoue. Tu reçois un rapport avec ce qui a tenu et ce qui a été rejeté. Tu peux aussi l'appeler toi-même sur une seule requête, sur ton code Drizzle ou Prisma, sur une migration ou sur une pull request.",
+          "Tu lui donnes une requête, ou ton code Drizzle ou Prisma. khazad l'exécute, dit ce qui la ralentit, essaie les index possibles et rend un verdict chiffré : à garder, ou à rejeter. Il repère aussi les boucles qui multiplient les requêtes, les index manquants et les migrations qui bloqueraient les écritures. Tout cela marche sans aucune IA. Le mode agent vient par-dessus : l'autopilote prend tes requêtes les plus coûteuses, un agent propose une correction, khazad la mesure, et un second agent cherche un cas où elle échoue. Une proposition que la mesure rejette ne passe pas.",
         ],
       },
       {
         title: "Comment c'est construit",
         paragraphs: [
-          "C'est un paquet npm open source, en TypeScript sur Bun. Il s'installe comme plugin dans Claude Code et OpenCode, s'ajoute à Codex, et marche avec les autres assistants par son serveur MCP. Il ne travaille que sur une base locale, dans une transaction annulée à la fin. L'agent peut proposer ce qu'il veut : c'est la mesure qui décide, en comptant les blocs de données que PostgreSQL doit lire.",
+          "C'est un paquet npm open source, en TypeScript sur Bun. Il compte les blocs de données que PostgreSQL doit lire, un chiffre bien plus stable que le temps d'exécution, et applique toujours les mêmes règles. Il ne travaille que sur une base locale, dans une transaction annulée à la fin : tes données ne bougent pas. Il s'installe comme plugin dans Claude Code et OpenCode, s'ajoute à Codex, et parle aux autres assistants par son serveur MCP.",
         ],
       },
       {
@@ -553,9 +553,9 @@ export const PROJECTS: readonly Project[] = [
       },
     ],
     dateModified: "2026-12-21",
-    seoTitle: "khazad : des agents IA pour ton SQL lent",
+    seoTitle: "khazad : ton SQL lent, mesuré et corrigé",
     metaDescription:
-      "khazad, mon outil open source où deux agents IA corrigent les requêtes PostgreSQL lentes : l'un propose, l'autre contredit, et seule la mesure décide.",
+      "khazad, mon moteur open source déterministe pour les requêtes PostgreSQL lentes : il teste la correction pour de vrai et tranche sur la mesure, sans deviner.",
     featured: false,
   },
   {
