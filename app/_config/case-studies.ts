@@ -1,8 +1,6 @@
 interface CasePosterContent {
   name: string;
   lines: readonly [string, string];
-  highlights: readonly string[];
-  ribbon: readonly string[];
   status: string;
   year: string;
 }
@@ -32,17 +30,6 @@ export const OPENUP_CASE: CaseStudy = {
   poster: {
     name: "OpenUp / Fondateur technique",
     lines: ["Le lien qui ouvre", "la vraie app."],
-    highlights: ["50+ apps", "< 50 ms", "web + iOS + Android"],
-    ribbon: [
-      "Deep links",
-      "Liens raccourcis",
-      "QR codes dynamiques",
-      "Link-in-bio",
-      "Analytics",
-      "Domaine personnalisé",
-      "11 in-app browsers",
-      "Stripe EUR + USD",
-    ],
     status: "En cours",
     year: "2026",
   },
@@ -62,21 +49,6 @@ export const MISSION_CASES: readonly CaseStudy[] = [
     poster: {
       name: "ScormPilot",
       lines: ["E-learning", "sans LMS."],
-      highlights: [
-        "Milliers de sessions / jour",
-        "Multi-tenant",
-        "SCORM 1.2 + 2004",
-      ],
-      ribbon: [
-        "Player et runtime",
-        "Multi-diffusion",
-        "Dashboard analytics",
-        "App Teams",
-        "5 apps en solo",
-        "Architecture hexagonale",
-        "RGPD",
-        "Hébergement européen",
-      ],
       status: "Expédié",
       year: "2025 / 2026",
     },
@@ -94,21 +66,6 @@ export const MISSION_CASES: readonly CaseStudy[] = [
     poster: {
       name: "Civitime",
       lines: ["250 000", "collaborateurs."],
-      highlights: [
-        "100+ entreprises",
-        "65 à 73 % de complétion",
-        "Lead technique",
-      ],
-      ribbon: [
-        "Serious games",
-        "B Corp",
-        "200+ modules RSE",
-        "22 langues",
-        "SCORM",
-        "Gamification",
-        "Éditeur de scénarios",
-        "Clean Architecture",
-      ],
       status: "Expédié",
       year: "2021 / 2024",
     },
@@ -126,17 +83,6 @@ export const MISSION_CASES: readonly CaseStudy[] = [
     poster: {
       name: "Billetterie en ligne",
       lines: ["Livré", "en un mois."],
-      highlights: ["< 200 ms", "Plan de salle 2D / 3D", "Multi-TVA"],
-      ribbon: [
-        "Dashboard temps réel",
-        "WebSocket",
-        "Vue 3D",
-        "Seats.io",
-        "Réservations",
-        "NestJS",
-        "PostgreSQL",
-        "NDA",
-      ],
       status: "Expédié",
       year: "2025",
     },

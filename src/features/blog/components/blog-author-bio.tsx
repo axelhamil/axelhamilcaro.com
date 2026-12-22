@@ -24,7 +24,7 @@ export function BlogAuthorBio({
 }: BlogAuthorBioProps) {
   return (
     <aside
-      className="auteur etiquette etiquette-carte etiquette-gris gap-6 sm:flex-row"
+      className="auteur etiquette etiquette-carte gap-6 sm:flex-row"
       aria-label={label}
     >
       <TransitionLink

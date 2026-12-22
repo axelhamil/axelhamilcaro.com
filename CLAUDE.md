@@ -146,9 +146,8 @@ src/
 │   │   ├── effects/              # animated-counter, magnetic-field, typewriter
 │   │   ├── mcp/                  # copy-button, mcp-connect
 │   │   ├── navigation/           # transition-link
-│   │   ├── portfolio/            # button (site-wide custom button), link-card
-│   │   └── widgets/              # key-stats (homepage widget)
-│   ├── layouts/                  # navbar, site-widgets
+│   │   └── portfolio/            # button (site-wide custom button), link-card
+│   ├── layouts/                  # navbar, footer
 │   ├── seo/                      # json-ld
 │   └── hooks/                    # use-mobile-menu, use-scroll-progress
 ├── backend/                      # Clean Architecture backend (controller → service → repository)
@@ -206,7 +205,7 @@ public/                           # assets statiques
 
 19. **SWR hooks dans `/src/entities/<entity>/api.ts`.** Hooks SWR de domain stable (forms, leads, tree-links) dans entities. Hooks de feature admin (analytics, dashboard) dans `/src/features/admin*/hooks/`. Ne PAS créer de hooks SWR dans `/app/`.
 
-20. **DA centralisée dans `app/global.css`.** Le Tailwind des composants ne fait que du layout et du positionnement. Couleurs, bordures, radius, ombres, typographie, états hover/focus et animations vivent dans le CSS global. DA « atelier d'expédition » à deux thèmes : clair par défaut et sombre (`.dark` sur `<html>`, posé par `next-themes`, choix mémorisé), sélecteur `ThemeToggle` dans la navbar. 4 primitives `--noir`, `--papier`, `--jaune`, `--gris` ; `:root` (clair) et `.dark` (sombre) ne redéfinissent que les tokens sémantiques `--fond`, `--fond-2`, `--encre`, `--encre-douce`, `--encre-muette`, `--encre-accent` (jaune en sombre, noir en clair), `--aplat` (jaune), `--sur-aplat` (noir), `--surligne`, `--ombre`, `--ombre-gris`, `--ombre-jaune` (noires en clair), `--filet`, `--filet-fort`, `--dot`, `--anneau`. Jamais de texte jaune sur papier, jamais de couleur en dur ni de variante `dark:` de couleur dans un composant. `.bloc-inverse` bascule ses enfants sur l'autre thème. Radius 0, bordures 2px, ombres dures décalées uniquement, aucun dégradé, flou ni glow. Titres `.heading-display` (Inter 900 capitales), méta et boutons en Geist Mono capitales. Motifs partagés : `.etiquette` (+ `-gris`, `-jaune`, `-sm`, `-inverse`, `-fond-jaune`, `-appui`, `-carte`), `.grille-cartes`, `.tampon`, `.ruban` (composant `Ribbon`), `.hachures`, `.trame`, `.surtitre`, `.titre-accent`, `.souligne-trace`. Mouvement en CSS uniquement (`animation-timeline: view()` sous `@supports`, repli = contenu affiché, coupé sous `prefers-reduced-motion`) : pas de `framer-motion` ni de `"use client"` pour une animation. L'admin reste en clair quel que soit le thème du site : `ThemeProvider` force `light` sous `/admin` et `.admin-theme` (aussi posé sur `:root:has(.admin-theme)` pour les portails shadcn) redéfinit ses tokens. Exception `/f/[slug]` : le fond (couleur ou dégradé), la couleur et le style du badge réglés dans l'éditeur sont des données, posées en variables `--form-fond` et `--form-accent` par l'unique attribut `style` du conteneur (`formThemeStyle`), lues par `app/styles/pages.css`.
+20. **DA centralisée dans `app/global.css`.** Le Tailwind des composants ne fait que du layout et du positionnement. Couleurs, bordures, radius, ombres, typographie, états hover/focus et animations vivent dans le CSS global. DA « atelier d'expédition » à deux thèmes : clair par défaut et sombre (`.dark` sur `<html>`, posé par `next-themes`, choix mémorisé), sélecteur `ThemeToggle` dans la navbar. 4 primitives `--noir`, `--papier`, `--jaune`, `--gris` ; `:root` (clair) et `.dark` (sombre) ne redéfinissent que les tokens sémantiques `--fond`, `--fond-2`, `--encre`, `--encre-douce`, `--encre-muette`, `--encre-accent` (jaune en sombre, noir en clair), `--aplat` (jaune), `--sur-aplat` (noir), `--surligne`, `--ombre`, `--ombre-gris`, `--ombre-jaune` (noires en clair), `--filet`, `--filet-fort`, `--dot`, `--anneau`. Jamais de texte jaune sur papier, jamais de couleur en dur ni de variante `dark:` de couleur dans un composant. `.bloc-inverse` bascule ses enfants sur l'autre thème. Radius 0, aucun dégradé, flou ni glow. Bordure 2px et ombre dure décalée réservées à ce qui se clique (boutons, cartes `.etiquette-appui`), au portrait et aux tampons ; cartes d'information et petites étiquettes en filet 1px sans ombre. H1 et H2 en `.heading-display` (Inter 900 capitales) ; second niveau (H3, H4, accroches, titres de cartes, phrases de liste) en casse de phrase 700, automatique sur `h3`/`h4.heading-display`, sinon `.titre-phrase`. Texte à lire ≥ 0.9375rem, méta et boutons en Geist Mono capitales ≥ 0.75rem ; `--encre-douce` ≥ 7:1 et `--encre-muette` ≥ 4.5:1. Un seul ruban par page, sous le hero ; hachures seulement en tête du bordereau du parcours ; trame seulement dans les heros ; noms de marques en graisse 500 sans aplat (`BrandText`). `.form-page` et `.form-attente` (`/f/[slug]`) figent leurs propres valeurs de tokens : un réglage du site public ne les touche pas. Motifs partagés : `.etiquette` (+ `-sm`, `-inverse`, `-fond-jaune`, `-carte`, `-appui` et ses ombres `-gris`, `-jaune`), `.grille-cartes`, `.tampon`, `.ruban` (composant `Ribbon`), `.hachures`, `.trame`, `.surtitre`, `.titre-accent`, `.souligne-trace`. Mouvement en CSS uniquement (`animation-timeline: view()` sous `@supports`, repli = contenu affiché, coupé sous `prefers-reduced-motion`) : pas de `framer-motion` ni de `"use client"` pour une animation. L'admin reste en clair quel que soit le thème du site : `ThemeProvider` force `light` sous `/admin` et `.admin-theme` (aussi posé sur `:root:has(.admin-theme)` pour les portails shadcn) redéfinit ses tokens. Exception `/f/[slug]` : le fond (couleur ou dégradé), la couleur et le style du badge réglés dans l'éditeur sont des données, posées en variables `--form-fond` et `--form-accent` par l'unique attribut `style` du conteneur (`formThemeStyle`), lues par `app/styles/pages.css`.
 
 21. **Portfolio : DA du site, une couleur de marque par cas.** Les études de cas suivent la même DA que le reste du site (Inter 900 capitales, étiquettes, tampons, ruban, radius 0, aucun dégradé, flou ni glow, deux thèmes) et partagent l'ossature CSS de `app/styles/portfolio.css`. Seule différence : `<main className="cas cas-<case>">` remplace le jaune par UNE couleur de marque du client, via les tokens locaux `--marque` (aplat, texte noir dessus) et `--marque-profonde` (ombre d'accent en clair) qui redéfinissent `--aplat`, `--encre-accent` et `--ombre-jaune` pour les deux thèmes ; contraste texte mesuré ≥ 4.5:1. Aucun hex dans le JSX.
 
@@ -214,7 +213,7 @@ public/                           # assets statiques
 
 ### Layouts
 
-- `app/layout.tsx` : root (fonts, metadata, slot `identity`, SiteWidgets)
+- `app/layout.tsx` : root (fonts, metadata, slot `identity`)
 - `app/@identity/` : slot parallèle du JSON-LD global (`default.tsx` = graphe complet ; `portfolio/[slug]/page.tsx` = graphe sans employeur pour weathertop)
 - `app/(site)/layout.tsx` : layout du site public (Navbar + main)
 - `app/(blog)/layout.tsx` : layout blog (Navbar + Footer)
@@ -233,7 +232,6 @@ export default function Home() {
       <Approach />
       <HomeMcp />
       <ExperienceTimeline />
-      <Ribbon items={HOME_RIBBONS.work} hachures className="pleine-largeur" />
       <WhatIDo />
       <ClientReviews />
       <HomeFaq />

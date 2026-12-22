@@ -17,8 +17,8 @@
 }
 
 .page-h1 {
-  font-size: clamp(2.25rem, 8vw, 5rem);
-  font-size: clamp(2.25rem, 8.6cqi, 5.5rem);
+  font-size: clamp(1.875rem, 6.8vw, 4.25rem);
+  font-size: clamp(1.875rem, 7.3cqi, 4.7rem);
   line-height: var(--leading-hero);
   letter-spacing: var(--tracking-hero);
 }
@@ -30,12 +30,6 @@
   line-height: 1;
   letter-spacing: -0.04em;
   white-space: nowrap;
-}
-
-.fait-label {
-  font-size: clamp(0.5625rem, 2.4cqi, 0.6875rem);
-  overflow-wrap: anywhere;
-  color: var(--secondary);
 }
 
 .parcours-etape {
@@ -53,6 +47,11 @@
 
 .principes {
   --carte-min: 17rem;
+  font-weight: 400;
+}
+
+.principes > .etiquette {
+  font-weight: inherit;
 }
 
 .preuves {
@@ -68,7 +67,7 @@
 
 .preuve-chiffres dt {
   justify-self: start;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   overflow-wrap: anywhere;
 }
 
@@ -108,7 +107,7 @@
 }
 
 .tree-h1 {
-  font-size: clamp(1.75rem, 8vw, 2.75rem);
+  font-size: clamp(1.5rem, 6.8vw, 2.35rem);
   overflow-wrap: anywhere;
 }
 
@@ -143,7 +142,7 @@
 }
 
 .legal-h1 {
-  font-size: clamp(2rem, 7cqi, 4.5rem);
+  font-size: clamp(1.75rem, 6cqi, 3.8rem);
   overflow-wrap: anywhere;
   hyphens: auto;
 }
@@ -163,7 +162,7 @@
   min-height: 2.75rem;
   padding: 0.625rem 0.25rem;
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.4;
   color: var(--encre-douce);
   transition:
@@ -241,7 +240,7 @@
 .legal-fiche dt {
   margin-bottom: 0.25rem;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 400;
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
@@ -256,14 +255,13 @@
 
 .legal-fiche dd.legal-note {
   margin-top: 0.5rem;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 400;
   color: var(--encre-douce);
 }
 
 .legal-question {
   gap: 1rem;
-  margin-right: var(--offset);
 }
 
 .legal-lien-bouton.btn {
@@ -343,14 +341,14 @@
 }
 
 .contact-erreur {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   color: color-mix(in oklab, var(--destructive) 72%, var(--encre));
 }
 
 .contact-aide,
 .contact-optionnel {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--encre-muette);
 }
@@ -393,7 +391,7 @@
 }
 
 .login-h1 {
-  font-size: clamp(1.75rem, 9.5cqi, 3.25rem);
+  font-size: clamp(1.5rem, 8cqi, 2.75rem);
   line-height: var(--leading-hero);
   letter-spacing: var(--tracking-hero);
   overflow-wrap: anywhere;
@@ -402,10 +400,46 @@
 .login-note {
   padding-top: 1.25rem;
   border-top: 2px solid var(--filet);
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 400;
   line-height: 1.5;
   color: var(--encre-muette);
+}
+
+.form-page,
+.form-attente {
+  --offset: 6px;
+  --offset-sm: 4px;
+  --leading-hero: 1;
+  --tracking-hero: -0.04em;
+  --leading-body: 1.65;
+  --encre-douce: color-mix(in oklab, var(--noir), var(--gris) 45%);
+  --encre-muette: color-mix(in oklab, var(--noir), var(--gris) 62%);
+  --secondary: var(--encre-douce);
+  --muted-foreground: var(--encre-muette);
+  --dot: color-mix(in oklab, var(--noir), var(--papier) 86%);
+}
+
+.dark :is(.form-page, .form-attente) {
+  --encre-douce: color-mix(in oklab, var(--papier), var(--gris) 40%);
+  --encre-muette: var(--gris);
+  --dot: color-mix(in oklab, var(--papier), var(--noir) 84%);
+}
+
+:is(.form-page, .form-attente) .etiquette {
+  --etq-decalage: var(--offset);
+  border: 2px solid var(--encre);
+  box-shadow: max(0px, var(--etq-decalage) - var(--aimant-x))
+    max(0px, var(--etq-decalage) - var(--aimant-y)) 0
+    var(--etq-ombre, var(--ombre));
+}
+
+.form-page .etiquette-sm {
+  --etq-decalage: var(--offset-sm);
+}
+
+.form-page .btn-note {
+  font-size: 0.6875rem;
 }
 
 .form-page::before {
@@ -677,7 +711,7 @@
 }
 
 .nice-try-h1 {
-  font-size: clamp(3rem, 17cqi, 8rem);
+  font-size: clamp(2.5rem, 14.5cqi, 6.75rem);
   line-height: var(--leading-hero);
   letter-spacing: var(--tracking-hero);
 }
@@ -816,14 +850,14 @@
 
 .nice-try-point {
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--encre-douce);
 }
 
 .nice-try-avertissement {
   display: flex;
   padding: 1rem 1.25rem;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.5;
 }
 

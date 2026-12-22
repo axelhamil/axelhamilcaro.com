@@ -35,7 +35,7 @@ export function TmaPricing() {
             key={forfait.slug}
             className={cn(
               "tma-forfait etiquette",
-              forfait.recommended ? "svc-aplat" : "etiquette-gris",
+              forfait.recommended && "svc-aplat",
             )}
           >
             {forfait.recommended ? (

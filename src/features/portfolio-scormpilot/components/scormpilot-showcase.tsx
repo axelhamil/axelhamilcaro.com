@@ -57,31 +57,26 @@ const stats = [
     value: "100%",
     label: "Solo",
     sublabel: "Conception à production",
-    tone: "",
   },
   {
     value: "Milliers",
     label: "de players quotidiens",
     sublabel: undefined,
-    tone: "etiquette-jaune",
   },
   {
     value: "5",
     label: "Apps",
     sublabel: "Monorepo Turborepo",
-    tone: "etiquette-gris",
   },
   {
     value: "99.9%",
     label: "Uptime",
     sublabel: undefined,
-    tone: "etiquette-jaune",
   },
   {
     value: "Dizaines",
     label: "de clients actifs",
     sublabel: undefined,
-    tone: "",
   },
 ] as const;
 
@@ -283,7 +278,7 @@ export function ScormpilotHero() {
             </SharedElement>
           </div>
 
-          <p className="cas-accroche heading-display">
+          <p className="cas-accroche titre-phrase">
             <span className="marqueur">
               Plateforme SaaS de gestion et diffusion de modules SCORM
             </span>
@@ -328,7 +323,7 @@ export function ScormpilotHero() {
         </div>
       </div>
 
-      <Ribbon items={heroRibbon} hachures />
+      <Ribbon items={heroRibbon} />
     </section>
   );
 }
@@ -405,10 +400,7 @@ export function ScormpilotFeatures() {
 
       <ul className="grille-cartes md:grid-cols-2">
         {crossCutting.map((item) => (
-          <li
-            key={item.title}
-            className="etiquette etiquette-jaune etiquette-carte cas-carte"
-          >
+          <li key={item.title} className="etiquette etiquette-carte cas-carte">
             <span className="cas-pastille">
               <item.icon className="w-5 h-5" />
             </span>
@@ -442,7 +434,7 @@ export function ScormpilotArchitecture() {
           {archHighlights.map((item) => (
             <li
               key={item.title}
-              className="etiquette etiquette-gris etiquette-carte cas-carte"
+              className="etiquette etiquette-carte cas-carte"
             >
               <span className="cas-pastille">
                 <item.icon className="w-5 h-5" />

@@ -55,12 +55,11 @@ const stats = [
     value: "1",
     label: "Mois",
     sublabel: "Conception à production",
-    tone: "",
   },
-  { value: "WebSocket", label: "Temps réel", tone: "etiquette-jaune" },
-  { value: "3D", label: "Visualisation sièges", tone: "etiquette-gris" },
-  { value: "<200ms", label: "Latence WS", tone: "etiquette-jaune" },
-  { value: "100%", label: "Couverture fiscale", tone: "" },
+  { value: "WebSocket", label: "Temps réel" },
+  { value: "3D", label: "Visualisation sièges" },
+  { value: "<200ms", label: "Latence WS" },
+  { value: "100%", label: "Couverture fiscale" },
 ] as const;
 
 const secondaryStats = [
@@ -262,7 +261,7 @@ export function BilletterieHero() {
             </SharedElement>
           </div>
 
-          <p className="cas-accroche heading-display">
+          <p className="cas-accroche titre-phrase">
             <span className="marqueur">
               Dashboard de gestion d&apos;événements et ventes en temps réel
             </span>
@@ -289,7 +288,7 @@ export function BilletterieHero() {
         </div>
       </div>
 
-      <Ribbon items={heroRibbon} hachures />
+      <Ribbon items={heroRibbon} />
     </section>
   );
 }
@@ -361,10 +360,7 @@ export function BilletterieFeatures() {
 
       <ul className="grille-cartes md:grid-cols-2">
         {crossCutting.map((item) => (
-          <li
-            key={item.title}
-            className="etiquette etiquette-jaune etiquette-carte cas-carte"
-          >
+          <li key={item.title} className="etiquette etiquette-carte cas-carte">
             <span className="cas-pastille">
               <item.icon className="w-5 h-5" />
             </span>
@@ -396,7 +392,7 @@ export function BilletterieArchitecture() {
           {archHighlights.map((item) => (
             <li
               key={item.title}
-              className="etiquette etiquette-gris etiquette-carte cas-carte"
+              className="etiquette etiquette-carte cas-carte"
             >
               <span className="cas-pastille">
                 <item.icon className="w-5 h-5" />

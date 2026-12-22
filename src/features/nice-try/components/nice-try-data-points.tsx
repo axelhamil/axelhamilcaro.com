@@ -13,7 +13,6 @@ const GROUPES = [
   {
     titre: "Données capturées",
     icone: ShieldAlert,
-    ombre: "",
     points: [
       { icone: Camera, label: "Profil GitHub enregistré" },
       { icone: Database, label: "Tentative logguée en DB" },
@@ -23,7 +22,6 @@ const GROUPES = [
   {
     titre: "Actions en cours",
     icone: AlertTriangle,
-    ombre: "etiquette-jaune",
     points: [
       { icone: MapPin, label: "Géolocalisation active" },
       { icone: Clock, label: "Rate limiting appliqué" },
@@ -35,11 +33,11 @@ const GROUPES = [
 export function NiceTryDataPoints() {
   return (
     <div className="grid gap-5 sm:grid-cols-2 pr-2 pb-2">
-      {GROUPES.map(({ titre, icone: Icone, ombre, points }) => (
+      {GROUPES.map(({ titre, icone: Icone, points }) => (
         <section
           key={titre}
           aria-label={titre}
-          className={`etiquette etiquette-carte ${ombre} gap-4`}
+          className="etiquette etiquette-carte gap-4"
         >
           <h2 className="label-mono flex items-center gap-2">
             <Icone className="w-4 h-4" aria-hidden="true" />

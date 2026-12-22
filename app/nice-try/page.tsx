@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 export default function NiceTryPage() {
   return (
     <main className="trame min-h-svh flex flex-col">
-      <Ribbon items={ACCES_REFUSE} hachures />
+      <Ribbon items={ACCES_REFUSE} />
       <div className="w-full max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16 flex flex-col gap-10">
         <NiceTryHeader />
         <NiceTryTerminal />

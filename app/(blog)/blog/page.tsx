@@ -98,7 +98,7 @@ export default function BlogPage() {
         </p>
       </header>
 
-      <Ribbon items={RIBBON_ITEMS} hachures className="pleine-largeur" />
+      <Ribbon items={RIBBON_ITEMS} className="pleine-largeur" />
 
       <ul className="fiches grille-cartes mt-12 sm:mt-16">
         {posts.map((post, index) => (

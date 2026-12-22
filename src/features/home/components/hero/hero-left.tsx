@@ -13,16 +13,14 @@ import { BrandText } from "@/src/shared/ui/typography/brand-text";
 import { Paragraph } from "@/src/shared/ui/typography/paragraph";
 
 const facts = [
-  { v: String(PUBLIC_BUILDS_COUNT), l: FACT_LABELS.publicBuilds, tone: "" },
+  { v: String(PUBLIC_BUILDS_COUNT), l: FACT_LABELS.publicBuilds },
   {
     v: String(PRIVATE_BUILDS_COUNT),
     l: FACT_LABELS.privateBuilds,
-    tone: "etiquette-gris",
   },
   {
     v: PARCOURS.civitime.debut.iso.slice(0, 4),
     l: FACT_LABELS.developerSince,
-    tone: "etiquette-jaune",
   },
 ] as const;
 
@@ -38,7 +36,7 @@ const HeroLeft = () => {
         </span>
       </h1>
 
-      <p className="hero-accroche">{HERO_COPY.accroche}</p>
+      <p className="hero-accroche titre-phrase">{HERO_COPY.accroche}</p>
 
       <Paragraph size="lg" className="hero-lede">
         <strong>{HERO_COPY.intro}</strong>{" "}
@@ -76,13 +74,13 @@ const HeroLeft = () => {
       </Paragraph>
 
       <ul className="grid grid-cols-3 gap-3 sm:gap-5 max-w-xl pr-2 pb-2">
-        {facts.map(({ v, l, tone }) => (
+        {facts.map(({ v, l }) => (
           <li
             key={l}
-            className={`etiquette aimant ${tone} flex-col items-start gap-1 px-3 py-2 sm:px-4 sm:py-3`}
+            className="etiquette aimant flex-col items-start gap-1 px-2 py-2 sm:px-4 sm:py-3"
           >
             <AnimatedCounter value={v} className="hero-fait-valeur" />
-            <span className="label-mono hero-fait-label">
+            <span className="label-mono fait-label">
               <BrandText text={l} />
             </span>
           </li>

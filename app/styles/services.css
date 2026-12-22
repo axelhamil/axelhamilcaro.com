@@ -10,8 +10,8 @@
 }
 
 .svc-h1 {
-  font-size: clamp(2.25rem, 7vw, 5.5rem);
-  line-height: 1;
+  font-size: clamp(1.875rem, 6vw, 4.7rem);
+  line-height: var(--leading-hero);
   letter-spacing: var(--tracking-hero);
   max-width: 18ch;
 }
@@ -69,6 +69,7 @@
 }
 
 .svc-texte {
+  font-size: 1.0625rem;
   font-weight: 400;
   line-height: var(--leading-body);
   color: var(--encre-douce);
@@ -81,11 +82,10 @@
 
 .svc-carte-titre {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: max(1rem, min(clamp(1.25rem, 2.2vw, 1.5rem), 8cqi));
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
+  font-weight: 700;
+  font-size: max(1.0625rem, min(clamp(1.25rem, 2.2vw, 1.5rem), 8cqi));
+  line-height: var(--leading-h3);
+  letter-spacing: var(--tracking-h3);
   overflow-wrap: break-word;
   text-wrap: balance;
 }
@@ -168,7 +168,6 @@
   height: 2.75rem;
   background: var(--aplat);
   color: var(--sur-aplat);
-  border: 2px solid var(--sur-aplat);
 }
 
 @media (max-width: 22.5rem) {
@@ -307,16 +306,11 @@
   flex-direction: column;
   gap: 1rem;
   max-width: 56rem;
-  padding: 0 var(--offset) var(--offset) 0;
 }
 
 .svc-faq .faq-item {
   background: var(--fond);
-  border: 2px solid var(--encre);
-}
-
-.svc-faq .faq-item[open] {
-  box-shadow: var(--offset) var(--offset) 0 var(--ombre-jaune);
+  border: 1px solid var(--filet-fort);
 }
 
 .svc-faq .faq-question {
@@ -357,6 +351,7 @@
 }
 
 .svc-faq .faq-reponse {
+  font-size: 1.0625rem;
   font-weight: 400;
   max-width: var(--measure);
   padding: 0 1.25rem 1.375rem;
@@ -378,7 +373,7 @@
 .svc-cta-mentions {
   padding-top: 1.5rem;
   border-top: 2px solid var(--filet);
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--encre-douce);
 }
@@ -397,12 +392,10 @@
 .tma-puces {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 1rem;
-  padding: 0 var(--offset-sm) var(--offset-sm) 0;
+  gap: 0.625rem;
 }
 
 .tma-puce {
-  --etq-ombre: var(--ombre-gris);
   font-family: var(--font-mono);
   font-size: var(--text-label);
   letter-spacing: var(--tracking-label);
@@ -449,8 +442,7 @@
 }
 
 .tma-forfait-nom {
-  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-  line-height: 0.95;
+  font-size: clamp(1.5rem, 3vw, 2.125rem);
 }
 
 .tma-bloc-filet {
@@ -540,7 +532,6 @@
 }
 
 .tma-souverainete {
-  --etq-ombre: var(--ombre-jaune);
   display: grid;
   gap: 0.75rem;
   margin-top: 2rem;

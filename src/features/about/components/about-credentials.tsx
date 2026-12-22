@@ -68,10 +68,7 @@ export function AboutCredentials() {
               </h3>
               <ul className="flex flex-wrap gap-3 pr-1 pb-1">
                 {architectures.map((item) => (
-                  <li
-                    key={item}
-                    className="etiquette etiquette-sm etiquette-gris label-mono"
-                  >
+                  <li key={item} className="etiquette etiquette-sm label-mono">
                     {item}
                   </li>
                 ))}

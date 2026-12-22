@@ -14,7 +14,7 @@ export function TmaProDetails() {
         title="Ce que tu obtiens en 5h / mois."
         intro="Quatre types d'intervention couverts dans ton forfait. Tickets prioritaires (correctifs, sécurité) d'abord, évolutions ensuite."
       />
-      <TmaLivrables items={TMA_PRO_DELIVERABLES} icons={ICONS} ombre="gris" />
+      <TmaLivrables items={TMA_PRO_DELIVERABLES} icons={ICONS} />
     </section>
   );
 }

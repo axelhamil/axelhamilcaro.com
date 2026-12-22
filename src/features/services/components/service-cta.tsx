@@ -1,4 +1,3 @@
-import { Ribbon } from "@/src/shared/ui/motifs/ribbon";
 import { Button } from "@/src/shared/ui/portfolio/button";
 import { AccentTitle } from "@/src/shared/ui/typography/accent-title";
 import type { ServiceData } from "../lib/services-data";
@@ -6,13 +5,11 @@ import { ServicePrimaryCta } from "./service-primary-cta";
 
 interface ServiceCtaProps {
   data: ServiceData["hero"];
-  ribbon: readonly string[];
 }
 
-export function ServiceCta({ data, ribbon }: ServiceCtaProps) {
+export function ServiceCta({ data }: ServiceCtaProps) {
   return (
     <section className="svc-cta bloc-inverse pleine-largeur">
-      <Ribbon items={ribbon} hachures />
       <div className="svc-cta-corps container flex flex-col items-start gap-8">
         <h2 className="svc-h2 heading-display">
           <AccentTitle text="Prêt à lancer ton projet ?" />

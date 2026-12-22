@@ -15,7 +15,6 @@
   --ombre-jaune: var(--jaune);
   --filet: color-mix(in oklab, var(--gris), var(--noir) 45%);
   --filet-fort: color-mix(in oklab, var(--gris), var(--papier) 20%);
-  --dot: color-mix(in oklab, var(--papier), var(--noir) 84%);
   --anneau: var(--jaune);
   --primary: var(--papier);
   --primary-foreground: var(--noir);
@@ -42,10 +41,10 @@
   display: flex;
   align-items: center;
   gap: 1.2cqi;
-  max-width: 70cqi;
+  max-width: 62cqi;
   margin: 5.6cqi 4.8cqi 0;
   font-family: var(--font-mono);
-  font-size: 2.1cqi;
+  font-size: 2.6cqi;
   font-weight: 700;
   line-height: 1.3;
   letter-spacing: 0.08em;
@@ -63,7 +62,7 @@
 .affiche-titre {
   display: flex;
   flex-direction: column;
-  margin: 4.4cqi 4.8cqi 0;
+  margin: auto 4.8cqi 5.6cqi;
   font-family: var(--font-display);
   font-size: 7.6cqi;
   font-weight: 900;
@@ -77,30 +76,11 @@
   color: var(--jaune);
 }
 
-.affiche-etiquettes {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 2cqi;
-  margin: auto 4.8cqi 5cqi;
-}
-
-.affiche .etiquette {
-  --etq-decalage: 0.55cqi;
-  padding: 0.6cqi 1.3cqi;
-  border-width: max(1.5px, 0.2cqi);
-  font-size: 2.35cqi;
-  line-height: 1.2;
-  white-space: nowrap;
-  transition:
-    translate var(--dur-ui) var(--ease-ui),
-    box-shadow var(--dur-ui) var(--ease-ui);
-}
-
 .affiche-tampon {
   position: absolute;
   top: 3.6cqi;
   right: 4.4cqi;
-  font-size: 1.8cqi;
+  font-size: 2.4cqi;
   border-width: max(1.5px, 0.2cqi);
   box-shadow: 0.55cqi 0.55cqi 0 var(--jaune);
 }
@@ -110,20 +90,9 @@
   padding: 1cqi 1.8cqi;
 }
 
-.affiche-ruban {
-  --hachure: 2.4cqi;
-  flex-shrink: 0;
-  margin-top: auto;
-  font-size: 2.2cqi;
-  line-height: 4.4cqi;
-}
-
-.affiche-etiquettes ~ .affiche-ruban {
-  margin-top: 0;
-}
-
 .projet-carte {
   position: relative;
+  gap: 0;
   padding: 0;
   overflow: hidden;
   font-weight: 400;
@@ -138,8 +107,7 @@
 
 .projet-tag {
   padding: 0.25rem 0.5rem;
-  font-size: 0.6875rem;
-  border: 2px solid var(--filet-fort);
+  border: 1px solid var(--filet);
 }
 
 .projet-lien {
@@ -161,15 +129,6 @@
     transform: translateX(4px);
   }
 
-  .projet-carte:hover .affiche .etiquette {
-    translate: calc(var(--etq-decalage) / 2) calc(var(--etq-decalage) / 2);
-    box-shadow: calc(var(--etq-decalage) / 2) calc(var(--etq-decalage) / 2) 0
-      var(--etq-ombre);
-  }
-
-  .projet-carte:hover .ruban-hachures::after {
-    animation-play-state: running;
-  }
 }
 
 .atelier-grille {
@@ -259,8 +218,8 @@
 }
 
 .atelier-h1 {
-  font-size: clamp(2.5rem, 13cqi, 6.5rem);
-  line-height: 0.9;
+  font-size: clamp(2.125rem, 11cqi, 5.5rem);
+  line-height: 1;
   overflow-wrap: anywhere;
 }
 

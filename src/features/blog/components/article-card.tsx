@@ -45,7 +45,7 @@ export function ArticleCard({
       </div>
 
       <SharedElement name={articleTransitionName(post.slug)}>
-        <h2 className="fiche-titre heading-display">{post.title}</h2>
+        <h2 className="fiche-titre titre-phrase">{post.title}</h2>
       </SharedElement>
 
       <p className="fiche-extrait">{post.excerpt}</p>

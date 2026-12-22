@@ -601,7 +601,7 @@ export default function CgvPage() {
       <LegalDocument sections={SECTIONS}>
         <aside
           aria-labelledby="legal-question"
-          className="etiquette etiquette-carte etiquette-jaune legal-question"
+          className="etiquette etiquette-carte legal-question"
         >
           <h2 id="legal-question" className="title-md">
             Une question sur les CGV ?

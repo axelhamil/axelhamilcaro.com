@@ -5,7 +5,7 @@ import { Button } from "@/src/shared/ui/portfolio/button";
 export function BlogPostCta() {
   return (
     <aside
-      className="cta-fin bloc-inverse etiquette etiquette-carte etiquette-jaune gap-5"
+      className="cta-fin bloc-inverse etiquette etiquette-carte gap-5"
       aria-label="Travaillons ensemble"
     >
       <p className="surtitre">Travaillons ensemble</p>

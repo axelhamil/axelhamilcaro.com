@@ -39,9 +39,7 @@ const Approach = () => {
                 <span className="methode-numero" aria-hidden="true">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="methode-texte heading-display">
-                  {principle}
-                </span>
+                <span className="methode-texte titre-phrase">{principle}</span>
               </li>
             ))}
           </ol>

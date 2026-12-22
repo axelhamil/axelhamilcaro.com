@@ -1,3 +1,4 @@
+import { Plus } from "lucide-react";
 import { MCP_CLIENTS, MCP_STARTER_PROMPT } from "@/app/_config/mcp-clients";
 import { MCP } from "@/app/_config/site.constants";
 import { CopyButton } from "@/src/shared/ui/mcp/copy-button";
@@ -19,27 +20,34 @@ export function McpConnect() {
         <CopyButton text={MCP_STARTER_PROMPT} label="Copier la phrase" />
       </div>
 
-      <ul className="grille-cartes">
+      <ul className="faq-liste">
         {MCP_CLIENTS.map((client) => (
-          <li key={client.id} className="mcp-client">
-            <h4 className="heading-display title-md">{client.name}</h4>
-            <ol className="mcp-etapes">
-              {client.steps.map((step) => (
-                <li key={step}>{step}</li>
-              ))}
-            </ol>
-            {client.code && (
-              <>
-                <pre className="mcp-code">
-                  <code>{client.code}</code>
-                </pre>
-                <CopyButton
-                  text={client.code}
-                  label={`Copier pour ${client.name}`}
-                />
-              </>
-            )}
-            {client.note && <p className="ink-muted">{client.note}</p>}
+          <li key={client.id}>
+            <details className="faq-item">
+              <summary className="faq-question grid grid-cols-[minmax(0,1fr)_auto] items-center gap-6">
+                <h4>{client.name}</h4>
+                <Plus className="faq-signe w-5 h-5" aria-hidden="true" />
+              </summary>
+              <div className="mcp-client">
+                <ol className="mcp-etapes">
+                  {client.steps.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ol>
+                {client.code && (
+                  <>
+                    <pre className="mcp-code">
+                      <code>{client.code}</code>
+                    </pre>
+                    <CopyButton
+                      text={client.code}
+                      label={`Copier pour ${client.name}`}
+                    />
+                  </>
+                )}
+                {client.note && <p className="ink-muted">{client.note}</p>}
+              </div>
+            </details>
           </li>
         ))}
       </ul>

@@ -103,7 +103,7 @@ export function FragmentHunt() {
   return (
     <section
       aria-labelledby="fragments-titre"
-      className="etiquette etiquette-carte etiquette-gris fragments gap-5 mr-2"
+      className="etiquette etiquette-carte fragments gap-5 mr-2"
     >
       <h2 id="fragments-titre" className="title-sm">
         En attendant, aide-moi à reconstituer le colis

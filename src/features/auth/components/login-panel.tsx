@@ -7,7 +7,7 @@ export function LoginPanel() {
   return (
     <section
       aria-labelledby="login-connexion"
-      className="etiquette etiquette-carte etiquette-gris gap-6"
+      className="etiquette etiquette-carte gap-6"
     >
       <h2
         id="login-connexion"

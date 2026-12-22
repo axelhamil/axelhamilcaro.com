@@ -17,7 +17,7 @@ export function TmaWhoFor() {
         {TMA_PERSONAS.map((persona) => (
           <li
             key={persona.title}
-            className="svc-carte etiquette etiquette-carte etiquette-gris"
+            className="svc-carte etiquette etiquette-carte"
           >
             <span className="tma-numero-persona" aria-hidden="true">
               {persona.eyebrow}

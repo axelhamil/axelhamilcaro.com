@@ -5,20 +5,16 @@ import type { TmaDeliverable } from "../lib/tma-data";
 interface TmaLivrablesProps {
   items: TmaDeliverable[];
   icons: readonly LucideIcon[];
-  ombre: "gris" | "jaune";
 }
 
-export function TmaLivrables({ items, icons, ombre }: TmaLivrablesProps) {
+export function TmaLivrables({ items, icons }: TmaLivrablesProps) {
   return (
     <ul className="grille-cartes svc-grille-2">
       {items.map((item, index) => {
         const Icon = icons[index % icons.length];
 
         return (
-          <li
-            key={item.title}
-            className={`svc-carte etiquette etiquette-carte etiquette-${ombre}`}
-          >
+          <li key={item.title} className="svc-carte etiquette etiquette-carte">
             <div className="flex items-start justify-between gap-4">
               {Icon ? (
                 <span className="svc-picto" aria-hidden="true">

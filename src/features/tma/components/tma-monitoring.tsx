@@ -20,10 +20,7 @@ export function TmaMonitoring() {
           const Icon = ICONS[index % ICONS.length];
 
           return (
-            <li
-              key={tool.name}
-              className="svc-carte etiquette etiquette-carte etiquette-jaune"
-            >
+            <li key={tool.name} className="svc-carte etiquette etiquette-carte">
               <div className="flex items-start gap-4">
                 {Icon ? (
                   <span className="svc-picto" aria-hidden="true">

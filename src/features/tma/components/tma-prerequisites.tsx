@@ -13,10 +13,7 @@ export function TmaPrerequisites() {
       />
       <ul className="grille-cartes svc-grille-2">
         {TMA_PREREQUISITES.map((item) => (
-          <li
-            key={item.title}
-            className="svc-carte etiquette etiquette-carte etiquette-gris"
-          >
+          <li key={item.title} className="svc-carte etiquette etiquette-carte">
             <span className="svc-picto" aria-hidden="true">
               <Check className="w-5 h-5" strokeWidth={3} />
             </span>

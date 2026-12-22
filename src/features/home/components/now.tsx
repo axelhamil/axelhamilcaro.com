@@ -49,7 +49,7 @@ export function Now({ entries = NOW_ENTRIES }: NowProps) {
               </time>
               <TransitionLink
                 href={`/portfolio/${entry.slug}`}
-                className="maintenant-projet heading-display inline-flex items-center gap-3"
+                className="maintenant-projet titre-phrase inline-flex items-center gap-3"
               >
                 {project.name}
                 <ArrowUpRight

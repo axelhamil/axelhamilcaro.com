@@ -36,7 +36,7 @@ const Hero = () => {
         <Portrait stampTop="Build log" stampBottom="N° 001" />
       </div>
 
-      <Ribbon items={HERO_RIBBON} hachures />
+      <Ribbon items={HERO_RIBBON} />
     </section>
   );
 };

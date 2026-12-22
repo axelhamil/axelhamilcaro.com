@@ -94,7 +94,7 @@ export function AtelierHero({ project }: AtelierProjectProps) {
             </SharedElement>
           </div>
 
-          <p className="cas-accroche heading-display">
+          <p className="cas-accroche titre-phrase">
             <span className="marqueur">{project.posterLines.join(" ")}</span>
           </p>
 
@@ -156,12 +156,10 @@ export function AtelierHero({ project }: AtelierProjectProps) {
         </div>
       </div>
 
-      <Ribbon items={project.ribbon} hachures />
+      <Ribbon items={project.ribbon} />
     </section>
   );
 }
-
-const STAT_TONES = ["", "etiquette-jaune", "etiquette-gris"] as const;
 
 export function AtelierStats({ project }: AtelierProjectProps) {
   if (!project.stats) return null;
@@ -172,10 +170,10 @@ export function AtelierStats({ project }: AtelierProjectProps) {
       aria-label={`${project.name} en chiffres`}
     >
       <ul className="grille-cartes atelier-chiffres">
-        {project.stats.map((stat, index) => (
+        {project.stats.map((stat) => (
           <li
             key={stat.label}
-            className={`etiquette etiquette-carte cas-chiffre ${STAT_TONES[index % STAT_TONES.length]}`}
+            className="etiquette etiquette-carte cas-chiffre"
           >
             <AnimatedCounter
               value={stat.value}
@@ -266,7 +264,7 @@ export function AtelierNeighbours({ project }: AtelierProjectProps) {
                   className="atelier-voisin etiquette etiquette-carte etiquette-appui"
                 >
                   <span className="label-mono ink-muted">{label}</span>
-                  <span className="atelier-voisin-nom heading-display title-sm">
+                  <span className="atelier-voisin-nom titre-phrase title-sm">
                     {neighbour.name}
                   </span>
                   <span className="para para-sm ink-secondary">

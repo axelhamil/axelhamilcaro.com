@@ -116,13 +116,13 @@
 }
 
 .cas-h1 {
-  font-size: clamp(1.75rem, 11cqi, 8rem);
-  line-height: 0.9;
+  font-size: clamp(1.625rem, 9.4cqi, 6.75rem);
+  line-height: 1;
 }
 
 .cas-accroche {
-  font-size: clamp(1.375rem, 4.6cqi, 3.25rem);
-  line-height: 1;
+  font-size: clamp(1.25rem, 3.8cqi, 2.5rem);
+  line-height: 1.25;
 }
 
 .cas-lede {
@@ -135,15 +135,13 @@
   justify-content: center;
   padding: 0.5rem;
   background: var(--papier);
-  border: 2px solid var(--encre);
-  box-shadow: var(--offset-sm) var(--offset-sm) 0 var(--ombre-jaune);
+  border: 1px solid var(--filet-fort);
 }
 
 .cas-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: calc(0.5rem + var(--offset-sm));
-  padding: 0 var(--offset-sm) var(--offset-sm) 0;
+  gap: 0.625rem;
 }
 
 .cas-section {
@@ -181,10 +179,8 @@
 
 .cas-chiffre-note {
   margin-top: auto;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  line-height: 1.4;
-  letter-spacing: 0.04em;
+  font-size: 0.9375rem;
+  line-height: 1.45;
   color: var(--muted-foreground);
 }
 
@@ -226,12 +222,11 @@
   height: 2.5rem;
   background: var(--aplat);
   color: var(--sur-aplat);
-  border: 2px solid var(--sur-aplat);
 }
 
 .cas-carte-texte {
-  font-size: 0.9375rem;
-  line-height: 1.6;
+  font-size: 1rem;
+  line-height: var(--leading-body);
   color: var(--secondary);
   text-wrap: pretty;
 }
@@ -257,10 +252,8 @@
 }
 
 .cas-cadre {
-  border: 2px solid var(--encre);
-  box-shadow: var(--offset) var(--offset) 0 var(--ombre-jaune);
+  border: 1px solid var(--filet-fort);
   background: var(--fond-2);
-  margin-right: var(--offset);
 }
 
 .cas-cadre-barre {
@@ -301,7 +294,6 @@
   display: block;
   width: 100%;
   height: auto;
-  border-top: 2px solid var(--encre);
 }
 
 .cas-monorepo {
@@ -318,7 +310,8 @@
 }
 
 .cas-monorepo dd {
-  font-size: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--secondary);
 }
@@ -373,6 +366,7 @@
 .cas-faq .faq-reponse {
   max-width: var(--measure);
   padding-bottom: 1.5rem;
+  font-size: 1.0625rem;
   color: var(--secondary);
   line-height: var(--leading-body);
 }
