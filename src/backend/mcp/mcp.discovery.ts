@@ -10,7 +10,13 @@ import {
   MCP_SERVER_VERSION,
 } from "./mcp.constants";
 
-export const MCP_PROTOCOL_VERSIONS = ["2025-03-26", "2026-07-28"] as const;
+export const MCP_PROTOCOL_VERSIONS = [
+  "2024-11-05",
+  "2025-03-26",
+  "2025-06-18",
+  "2025-11-25",
+  "2026-07-28",
+] as const;
 
 export function getMcpCorsHeaders() {
   return {
@@ -110,7 +116,7 @@ export function getMcpGetDiscoveryBody() {
     ...getServerManifest(),
     protocolVersions: [...MCP_PROTOCOL_VERSIONS],
     message:
-      "POST Streamable HTTP, ce n'est pas une page. Cursor et Claude: JSON-RPC initialize avec protocolVersion 2025-03-26 (un header 2026 est ignoré, le serveur négocie 2025-03-26). Client 2026-07-28: server/discover plus le header.",
+      "POST Streamable HTTP, ce n'est pas une page. Client 2026-07-28: server/discover plus le header MCP-Protocol-Version. Client plus ancien: JSON-RPC initialize, de 2024-11-05 à 2025-11-25.",
   };
 }
 

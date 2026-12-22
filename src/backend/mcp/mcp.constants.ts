@@ -11,7 +11,7 @@ export function briefRetentionCutoff(now: Date) {
 
 export const MCP_SERVER_NAME = "com.axelhamilcaro/site";
 export const MCP_CATALOG_IDENTIFIER = "urn:air:axelhamilcaro.com:mcp:site";
-export const MCP_SERVER_VERSION = "1.2.0";
+export const MCP_SERVER_VERSION = "1.2.1";
 export const MCP_SERVER_DESCRIPTION = `Public MCP server for ${IDENTITY_TITLE}: identity, projects, case studies, services, project estimation.`;
 export const MCP_SERVER_CARD_DESCRIPTION = `${IDENTITY_TITLE}. Estimation de projet, briques et outils.`;
 export const MCP_AI_CATALOG_TYPE = "application/ai-catalog+json";

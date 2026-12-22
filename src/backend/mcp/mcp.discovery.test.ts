@@ -9,6 +9,7 @@ import {
   getMcpGetDiscoveryHeaders,
   getServerCard,
   getServerManifest,
+  MCP_PROTOCOL_VERSIONS,
 } from "./mcp.discovery";
 
 describe("mcp.discovery", () => {
@@ -41,8 +42,7 @@ describe("mcp.discovery", () => {
     );
     assert.ok(card.description.length <= 100);
     assert.deepEqual(card.remotes[0]?.supportedProtocolVersions, [
-      "2025-03-26",
-      "2026-07-28",
+      ...MCP_PROTOCOL_VERSIONS,
     ]);
   });
 
@@ -85,7 +85,7 @@ describe("mcp.discovery", () => {
   test("GET discovery body keeps 405 semantics without looking like a page", () => {
     const body = getMcpGetDiscoveryBody();
     assert.equal(body.remotes[0]?.url, MCP.url);
-    assert.deepEqual(body.protocolVersions, ["2025-03-26", "2026-07-28"]);
+    assert.deepEqual(body.protocolVersions, [...MCP_PROTOCOL_VERSIONS]);
     assert.match(body.message, /POST Streamable HTTP/);
     assert.match(body.message, /pas une page/);
   });

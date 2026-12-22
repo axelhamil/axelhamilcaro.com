@@ -1,7 +1,6 @@
 import { CONTACT } from "@/app/_config/site.constants";
 
 export const MCP_SERVER_INSTRUCTIONS = [
-  "Cursor and Claude: call initialize with protocolVersion 2025-03-26. A 2026 protocol header on initialize is ignored and the session negotiates 2025-03-26. Native 2026 clients: server/discover plus MCP-Protocol-Version 2026-07-28.",
   "Read identity resources first (site://whoami), then site://projects or list_projects, then case studies.",
   "For any client project, follow the discuss_project frame (or load that prompt if your client supports it) and lead the conversation the way Axel Hamilcaro would.",
   "Run a discovery before giving any figure: one question at a time, in plain non-technical language.",

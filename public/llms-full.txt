@@ -54,9 +54,9 @@
 
 **Axel Hamilcaro expose un serveur MCP public**, à l'adresse <https://axelhamilcaro.com/mcp>. Transport Streamable HTTP, POST uniquement. L'URL n'est pas une page HTML. La page publique qui l'explique est https://axelhamilcaro.com/about#mcp.
 
-Handshake, dans cet ordre de compatibilité :
-- Cursor, Claude Desktop et tout client qui envoie `initialize` : JSON-RPC `initialize` avec `"protocolVersion": "2025-03-26"`. Un header `MCP-Protocol-Version: 2026-07-28` sur `initialize` est ignoré : le serveur répond 200 et négocie `2025-03-26`.
-- Client natif 2026-07-28 : header `MCP-Protocol-Version: 2026-07-28` et méthode `server/discover` avec envelope `_meta`. Pas de session SSE.
+Versions du protocole acceptées :
+- Client 2026-07-28 (version actuelle) : header `MCP-Protocol-Version: 2026-07-28` et méthode `server/discover` avec envelope `_meta`. Pas de session SSE.
+- Client plus ancien, qui envoie `initialize` : `2025-11-25`, `2025-06-18`, `2025-03-26` ou `2024-11-05`. Le serveur garde la version demandée, et répond `2025-11-25` si elle lui est inconnue.
 
 Découverte machine, dans cet ordre :
 - https://axelhamilcaro.com/.well-known/ai-catalog.json
@@ -156,4 +156,4 @@ Note Malt : 5,0/5 sur 6 évaluations (qualité, délai et communication à 5,0),
 - Reddit : https://www.reddit.com/user/Maxwell974 (u/Maxwell974)
 - Calendly (après un premier échange par écrit) : https://calendly.com/axel-hamilcaro-pro/appel-decouverte
 
-Dernière mise à jour: 2026-11-17
+Dernière mise à jour: 2026-12-22

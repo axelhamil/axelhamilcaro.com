@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
+import { MCP_SERVER_VERSION } from "@/src/backend/mcp/mcp.constants";
+import { MCP_PROTOCOL_VERSIONS } from "@/src/backend/mcp/mcp.discovery";
 import "./mcp.test-env";
 import { DELETE, GET, OPTIONS, POST } from "../../../app/mcp/route";
 
@@ -64,7 +66,7 @@ describe("POST /mcp", () => {
     );
     assert.equal(
       payload.result?._meta?.["io.modelcontextprotocol/serverInfo"]?.version,
-      "1.2.0",
+      MCP_SERVER_VERSION,
     );
     assert.match(payload.result?.instructions ?? "", /estimate_project/);
     assert.doesNotMatch(payload.result?.instructions ?? "", /submit_inquiry/);
@@ -87,6 +89,31 @@ describe("POST /mcp", () => {
     assert.ok(response instanceof Response);
     assert.equal(response.status, 200);
   });
+
+  for (const protocolVersion of MCP_PROTOCOL_VERSIONS.filter(
+    (version) => version !== "2026-07-28",
+  )) {
+    test(`negotiates the advertised version ${protocolVersion} on initialize`, async () => {
+      const response = await POST(
+        jsonRpcPost({
+          jsonrpc: "2.0",
+          id: 1,
+          method: "initialize",
+          params: {
+            protocolVersion,
+            capabilities: {},
+            clientInfo: { name: "negotiation-test", version: "1.0.0" },
+          },
+        }),
+      );
+
+      assert.ok(
+        (await response.text()).includes(
+          `"protocolVersion":"${protocolVersion}"`,
+        ),
+      );
+    });
+  }
 });
 
 describe("MCP server instructions", () => {
@@ -120,11 +147,10 @@ describe("MCP server instructions", () => {
     return payload.result?.instructions ?? "";
   }
 
-  test("instructions point to discuss_project and keep the protocol negotiation sentence", async () => {
+  test("instructions point to discuss_project", async () => {
     const instructions = await discoverInstructions();
 
     assert.match(instructions, /discuss_project/);
-    assert.match(instructions, /2025-03-26/);
   });
 });
 
@@ -156,7 +182,7 @@ describe("GET and DELETE /mcp", () => {
     const body = (await getResponse.json()) as { message?: string };
     assert.match(body.message ?? "", /POST Streamable HTTP/);
     assert.match(body.message ?? "", /pas une page/);
-    assert.match(body.message ?? "", /2025-03-26/);
+    assert.match(body.message ?? "", /2025-11-25/);
     assert.doesNotMatch(body.message ?? "", /sans header/);
     assert.doesNotMatch(body.message ?? "", / = 400/);
   });
@@ -237,7 +263,7 @@ describe("2026 header on initialize", () => {
 
     assert.equal(response.status, 200);
     const text = await response.text();
-    assert.match(text, /2025-03-26/);
+    assert.match(text, /"protocolVersion":"2025-11-25"/);
     assert.doesNotMatch(text, /headers and body disagree/);
   });
 });

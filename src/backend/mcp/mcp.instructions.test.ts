@@ -3,14 +3,6 @@ import { describe, test } from "node:test";
 import { MCP_SERVER_INSTRUCTIONS } from "./mcp.instructions";
 
 describe("MCP server instructions", () => {
-  test("keep the protocol negotiation sentences", () => {
-    assert.ok(
-      MCP_SERVER_INSTRUCTIONS.includes(
-        "Cursor and Claude: call initialize with protocolVersion 2025-03-26. A 2026 protocol header on initialize is ignored and the session negotiates 2025-03-26. Native 2026 clients: server/discover plus MCP-Protocol-Version 2026-07-28.",
-      ),
-    );
-  });
-
   test("do not require the client to support prompts", () => {
     assert.match(MCP_SERVER_INSTRUCTIONS, /follow the discuss_project frame/i);
     assert.match(MCP_SERVER_INSTRUCTIONS, /if your client supports it/i);

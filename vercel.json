@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "git": {
     "deploymentEnabled": {
-      "feat/lighter-readable-site": false
+      "fix/mcp-protocol-versions": false
     }
   }
 }

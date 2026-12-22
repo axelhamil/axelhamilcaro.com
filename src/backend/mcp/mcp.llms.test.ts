@@ -11,6 +11,7 @@ import {
   THESIS,
 } from "../../../app/_config/site.constants";
 import { CATALOG_SECTION_IDS } from "./mcp.catalog";
+import { MCP_PROTOCOL_VERSIONS } from "./mcp.discovery";
 import { AFTERLIVE_AMBITION, WEATHERTOP_AMBITION } from "./mcp.projects";
 import { markdownSections } from "./mcp.test-sections";
 
@@ -29,14 +30,14 @@ describe("llms MCP discovery", () => {
       assert.match(text, /about#mcp/);
       assert.match(text, new RegExp(CONTACT.email.replace(/\./g, "\\.")));
       assert.match(text, /initialize/);
-      assert.match(text, /2025-03-26/);
+      for (const version of MCP_PROTOCOL_VERSIONS)
+        assert.ok(text.includes(version), version);
       assert.match(text, /MCP-Protocol-Version/);
-      assert.match(text, /n[ée]gocie/);
       assert.doesNotMatch(text, /initialize \+ ce header = 400/);
       assert.doesNotMatch(text, / = 400/);
       assert.doesNotMatch(text, /submit_inquiry/);
       assert.equal(text.includes("\u2014"), false);
-      assert.match(text, /Dernière mise à jour: 2026-11-17/);
+      assert.match(text, /Dernière mise à jour: 2026-12-22/);
     });
   }
 });
